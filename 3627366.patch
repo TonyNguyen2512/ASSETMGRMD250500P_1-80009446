@@ -1,0 +1,1853 @@
+diff --git a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/DefaultSyncProfile.global b/src/metadata/definitions/Globals/Personalization/SyncConfiguration/DefaultSyncProfile.global
+deleted file mode 100644
+index b35823095a..0000000000
+--- a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/DefaultSyncProfile.global
++++ /dev/null
+@@ -1,4 +0,0 @@
+-{
+-  "_Type": "String",
+-  "Value": "DefaultSyncProfile"
+-}
+\ No newline at end of file
+diff --git a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncConfig.global b/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncConfig.global
+deleted file mode 100644
+index c808385905..0000000000
+--- a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncConfig.global
++++ /dev/null
+@@ -1,4 +0,0 @@
+-{
+-  "_Type": "String",
+-  "Value": "SYNC_CONFIG"
+-}
+\ No newline at end of file
+diff --git a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncProfileOverride.global b/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncProfileOverride.global
+deleted file mode 100644
+index f6b3c8db4c..0000000000
+--- a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/SyncProfileOverride.global
++++ /dev/null
+@@ -1,4 +0,0 @@
+-{
+-  "_Type": "String",
+-  "Value": "SyncProfileOverride"
+-}
+\ No newline at end of file
+diff --git a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/UploadOnly.global b/src/metadata/definitions/Globals/Personalization/SyncConfiguration/UploadOnly.global
+deleted file mode 100644
+index 4b5ce9b664..0000000000
+--- a/src/metadata/definitions/Globals/Personalization/SyncConfiguration/UploadOnly.global
++++ /dev/null
+@@ -1,4 +0,0 @@
+-{
+-  "_Type": "String",
+-  "Value": "UploadOnly"
+-}
+\ No newline at end of file
+diff --git a/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationDetailsWithPhaseModelSection.fragment b/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationDetailsWithPhaseModelSection.fragment
+index 1e02ff9144..340ec01e27 100644
+--- a/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationDetailsWithPhaseModelSection.fragment
++++ b/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationDetailsWithPhaseModelSection.fragment
+@@ -31,11 +31,6 @@
+             "KeyName": "$(L,reported_by)",
+             "Value": "/SAPAssetManager/Rules/Notifications/Details/NotificationDetailsReportedBy.js"
+         },
+-        {
+-            "_Name": "Effect.Effect",
+-            "KeyName": "$(L,failure_Effect)",
+-            "Value": "/SAPAssetManager/Rules/Notifications/Details/NotificationDetailsEffect.js"
+-        },
+         {
+             "_Name": "QMCodeGroup[1]",
+             "KeyName": "$(L,failure_mode_group)",
+diff --git a/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationMalfunctionDetailsSection.fragment b/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationMalfunctionDetailsSection.fragment
+index d4c2787c64..8062fbd605 100644
+--- a/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationMalfunctionDetailsSection.fragment
++++ b/src/metadata/definitions/Pages/Fragments/Notification/Details/NotificationMalfunctionDetailsSection.fragment
+@@ -11,8 +11,7 @@
+         {
+             "_Name": "FailureEffect",
+             "KeyName": "$(L,failure_Effect)",
+-            "Value": "/SAPAssetManager/Rules/Notifications/Details/NotificationDetailsEffect.js",
+-            "Visible": "/SAPAssetManager/Rules/Common/IsPhaseModelEnabled.js"
++            "Value": "/SAPAssetManager/Rules/Notifications/Details/NotificationDetailsEffect.js"
+         },
+         {
+             "_Name": "MalfunctionEndDateAndTime",
+diff --git a/src/metadata/definitions/Pages/Fragments/S4ServiceOrders/S4NotesObjectSection.fragment b/src/metadata/definitions/Pages/Fragments/S4ServiceOrders/S4NotesObjectSection.fragment
+index 9c117dae73..aa9bc9f827 100644
+--- a/src/metadata/definitions/Pages/Fragments/S4ServiceOrders/S4NotesObjectSection.fragment
++++ b/src/metadata/definitions/Pages/Fragments/S4ServiceOrders/S4NotesObjectSection.fragment
+@@ -40,7 +40,7 @@
+         "Footer": {
+             "Caption": "$(L,see_all)",
+             "AccessoryType": "DisclosureIndicator",
+-            "AttributeLabel": "#Count",
++            "AttributeLabel": "/SAPAssetManager/Rules/ServiceOrders/Details/ServiceOrderNoteSectionFooterAttributeLabel.js",
+             "FooterStyle": "Attribute",
+             "Visible": "/SAPAssetManager/Rules/ServiceOrders/Details/ServiceOrderNoteSectionFooterIsVisible.js",
+             "OnPress": "/SAPAssetManager/Actions/Notes/NotesListViewNav.action"
+diff --git a/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/BulkUpdate/BulkIssueOrReceiptGenericFieldsCreate.page b/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/BulkUpdate/BulkIssueOrReceiptGenericFieldsCreate.page
+index 59815663dc..fb597d94c2 100644
+--- a/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/BulkUpdate/BulkIssueOrReceiptGenericFieldsCreate.page
++++ b/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/BulkUpdate/BulkIssueOrReceiptGenericFieldsCreate.page
+@@ -256,7 +256,7 @@
+                             "PickerItems":
+                             {
+                             "DisplayValue" : "{{#Property:Vendor}} - {{#Property:Name1}}",
+-                            "ReturnValue": "{{#Property:Vendor}}",
++                            "ReturnValue": "{Vendor}",
+                             "Target":
+                                 {
+                                 "EntitySet": "Vendors",
+diff --git a/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/IssueOrReceiptCreateUpdate.page b/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/IssueOrReceiptCreateUpdate.page
+index 5cda2cafcf..00d8c1412f 100644
+--- a/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/IssueOrReceiptCreateUpdate.page
++++ b/src/metadata/definitions/Pages/Inventory/IssueOrReceipt/IssueOrReceiptCreateUpdate.page
+@@ -573,7 +573,7 @@
+                             "PickerItems":
+                             {
+                             "DisplayValue" : "{{#Property:Vendor}} - {{#Property:Name1}}",
+-                            "ReturnValue": "{{#Property:Vendor}}",
++                            "ReturnValue": "{Vendor}",
+                             "Target":
+                                 {
+                                 "EntitySet": "Vendors",
+diff --git a/src/metadata/definitions/Pages/Inventory/PhysicalInventory/PhysicalInventoryCreateUpdate.page b/src/metadata/definitions/Pages/Inventory/PhysicalInventory/PhysicalInventoryCreateUpdate.page
+index d72a23f855..8644cb943d 100644
+--- a/src/metadata/definitions/Pages/Inventory/PhysicalInventory/PhysicalInventoryCreateUpdate.page
++++ b/src/metadata/definitions/Pages/Inventory/PhysicalInventory/PhysicalInventoryCreateUpdate.page
+@@ -150,7 +150,7 @@
+                             "PickerItems":
+                             {
+                             "DisplayValue" : "{{#Property:Vendor}} - {{#Property:Name1}}",
+-                            "ReturnValue": "{{#Property:Vendor}}",
++                            "ReturnValue": "{Vendor}",
+                             "Target":
+                                 {
+                                 "EntitySet": "Vendors",
+diff --git a/src/metadata/definitions/Pages/Measurements/MeasuringPointsFiltersEDT.page b/src/metadata/definitions/Pages/Measurements/MeasuringPointsFiltersEDT.page
+index 4c01576ce6..38c7592deb 100644
+--- a/src/metadata/definitions/Pages/Measurements/MeasuringPointsFiltersEDT.page
++++ b/src/metadata/definitions/Pages/Measurements/MeasuringPointsFiltersEDT.page
+@@ -27,7 +27,7 @@
+                             "Caption": "$(L, equipment)",
+                             "_Name": "Equipment",
+                             "_Type": "Control.Type.FormCell.ListPicker",
+-                            "IsPickerDismissedOnSelection" : true,
++                            "IsPickerDismissedOnSelection" : false,
+                             "IsSearchCancelledAfterSelection": true,
+                             "AllowMultipleSelection": true,
+                             "Search": {
+@@ -54,7 +54,7 @@
+                             "Caption": "$(L, functional_location)",
+                             "_Name": "FuncLoc",
+                             "AllowMultipleSelection": true,
+-                            "IsPickerDismissedOnSelection" : true,
++                            "IsPickerDismissedOnSelection" : false,
+                             "IsSearchCancelledAfterSelection": true,
+                             "Value": "/SAPAssetManager/Rules/Measurements/Points/EDT/Filters/MeasuringPointsEDTFiltersDefaultValue.js",
+                             "IsVisible":"/SAPAssetManager/Rules/Measurements/Points/EDT/Filters/MeasuringPointsEDTFilterIsVisible.js",
+@@ -80,7 +80,7 @@
+                         {
+                             "Caption": "$(L, items)",
+                             "_Name": "S4Items",
+-                            "IsPickerDismissedOnSelection" : true,
++                            "IsPickerDismissedOnSelection" : false,
+                             "IsSearchCancelledAfterSelection": true,
+                             "AllowMultipleSelection": true,
+                             "IsVisible":"/SAPAssetManager/Rules/Measurements/Points/EDT/Filters/MeasuringPointsEDTFilterIsVisible.js",   
+@@ -117,7 +117,7 @@
+                                 "Placeholder": "$(L,search)",
+                                 "BarcodeScanner": true
+                             },
+-                            "IsPickerDismissedOnSelection" : true,
++                            "IsPickerDismissedOnSelection" : false,
+                             "IsSearchCancelledAfterSelection": true,
+                             "FilterProperty": "Operations",
+                             "PickerItems": {
+diff --git a/src/metadata/definitions/Pages/Notifications/NotificationDetails.page b/src/metadata/definitions/Pages/Notifications/NotificationDetails.page
+index 74091a816b..e71e61d26f 100644
+--- a/src/metadata/definitions/Pages/Notifications/NotificationDetails.page
++++ b/src/metadata/definitions/Pages/Notifications/NotificationDetails.page
+@@ -29,14 +29,14 @@
+                 }
+             },
+             {
+-                    "_Type": "Fragment",
+-                    "Fragment": "/SAPAssetManager/Pages/Fragments/WorkOrder/WorkOrderDetails/ProgressTrackerSectionWorkOrderDetails.fragment",
+-                    "Properties": {
+-                        "Header": {
+-                            "UseTopPadding": "/SAPAssetManager/Rules/WorkOrders/Operations/Details/GetTopPaddingValue.js"
+-                        }
++                "_Type": "Fragment",
++                "Fragment": "/SAPAssetManager/Pages/Fragments/WorkOrder/WorkOrderDetails/ProgressTrackerSectionWorkOrderDetails.fragment",
++                "Properties": {
++                    "Header": {
++                        "UseTopPadding": "/SAPAssetManager/Rules/WorkOrders/Operations/Details/GetTopPaddingValue.js"
+                     }
+-                },
++                }
++            },
+             {
+                 "_Type": "Fragment",
+                 "Fragment": "/SAPAssetManager/Pages/Fragments/WorkOrder/Assets.fragment",
+diff --git a/src/metadata/definitions/Pages/User/Personalization.page b/src/metadata/definitions/Pages/User/Personalization.page
+index 880c6af205..60df592771 100644
+--- a/src/metadata/definitions/Pages/User/Personalization.page
++++ b/src/metadata/definitions/Pages/User/Personalization.page
+@@ -99,57 +99,6 @@
+                 "_Type": "Control.Type.FormCell.SegmentedControl",
+ 				"IsVisible": "/SAPAssetManager/Rules/UserPreferences/ServiceItemsViewPersonalizationVisible.js"
+ 			}]
+-		},
+-		{
+-			"_Type": "Section.Type.FormCell",
+-			"_Name": "FormCellSection2",
+-			"Visible": "/SAPAssetManager/Rules/UserPreferences/IsSyncProfileOverride.js",
+-			"Controls":
+-			[{
+-				"Caption": "$(L, manual_upload)",
+-				"HelperText": "$(L, manual_upload_helper_text)",
+-				"Value": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncInitialValue.js",
+-				"_Name": "ManualUploadSwitch",
+-				"_Type": "Control.Type.FormCell.Switch"
+-			}]
+-		},
+-		{
+-			"_Type": "Section.Type.FormCell",
+-			"_Name": "FormCellSection3",
+-			"Header": {
+-				"Caption": "$(L, auto_sync)"
+-			},
+-			"Visible": "/SAPAssetManager/Rules/UserPreferences/IsSyncProfileOverrideAndAutoSyncEnabled.js",
+-			"Controls":
+-			[{
+-				"Caption": "$(L, auto_sync_periodically)",
+-				"Value": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncInitialValue.js",
+-				"Unit": "Hour",
+-				"IsVisible": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js",
+-				"_Name": "AutoSyncPeriodicControl",
+-				"_Type": "Control.Type.FormCell.DurationPicker"
+-			},
+-			{
+-				"Caption": "$(L, auto_sync_status_change)",
+-				"Value": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncInitialValue.js",
+-				"IsVisible": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js",
+-				"_Name": "AutoSyncStatusSwitch",
+-				"_Type": "Control.Type.FormCell.Switch"
+-			},
+-			{
+-				"Caption": "$(L, auto_sync_app_launched)",
+-				"Value": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncInitialValue.js",
+-				"IsVisible": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js",
+-				"_Name": "AutoSyncAppLaunchSwitch",
+-				"_Type": "Control.Type.FormCell.Switch"
+-			},
+-			{
+-				"Caption": "$(L, auto_sync_offline_online)",
+-				"Value": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncInitialValue.js",
+-				"IsVisible": "/SAPAssetManager/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js",
+-				"_Name": "AutoSyncOfflineOnlineSwitch",
+-				"_Type": "Control.Type.FormCell.Switch"
+-			}]
+ 		}]
+ 		}],
+ 	"_Name": "Personalization",
+diff --git a/src/metadata/definitions/Rules/ClockInClockOut/ClockInClockOutLibrary.js b/src/metadata/definitions/Rules/ClockInClockOut/ClockInClockOutLibrary.js
+index d5bbcd5065..2aa802aa93 100644
+--- a/src/metadata/definitions/Rules/ClockInClockOut/ClockInClockOutLibrary.js
++++ b/src/metadata/definitions/Rules/ClockInClockOut/ClockInClockOutLibrary.js
+@@ -754,6 +754,7 @@ export default class {
+                 },
+                 'Headers': {
+                     'OfflineOData.RemoveAfterUpload': '/SAPAssetManager/Rules/Common/RemoveAfterUploadValue.js',
++                    'OfflineOData.TransactionID': binding.ClockOrderId,
+                 },
+                 'CreateLinks': '/SAPAssetManager/Rules/ClockInClockOut/UserTimeEntry/WorkOrderClockInCreateLinks.js',
+             },
+diff --git a/src/metadata/definitions/Rules/Common/Filterable.js b/src/metadata/definitions/Rules/Common/Filterable.js
+index 9a34ea340f..fb61214f16 100644
+--- a/src/metadata/definitions/Rules/Common/Filterable.js
++++ b/src/metadata/definitions/Rules/Common/Filterable.js
+@@ -88,5 +88,8 @@
+         // no-op
+         return null;
+     };
++    this.updateFilterCriteria = function(name, values) {
++        // no-op
++    };
+ }
+ /* eslint-enable no-unused-vars */
+diff --git a/src/metadata/definitions/Rules/Confirmations/CreateUpdate/OnCommit/ConfirmationCreateUpdateAction.js b/src/metadata/definitions/Rules/Confirmations/CreateUpdate/OnCommit/ConfirmationCreateUpdateAction.js
+index 6bb1b8d710..b8dcdd878c 100644
+--- a/src/metadata/definitions/Rules/Confirmations/CreateUpdate/OnCommit/ConfirmationCreateUpdateAction.js
++++ b/src/metadata/definitions/Rules/Confirmations/CreateUpdate/OnCommit/ConfirmationCreateUpdateAction.js
+@@ -227,6 +227,7 @@ export default class ConfirmationCreateUpdateAction extends CascadingAction {
+ 
+     executeOperationComplete(context, instance) {
+         if (instance.args.doCheckOperationComplete && instance.args.isFinalConfirmation && libMobile.isOperationStatusChangeable(context) && (!instance.args.SubOperationId || context.binding?.doOperationCompleteAfterSubOperationConfirmation)) {
++            CommonLibrary.setStateVariable(context, 'OperationFinalConfirmation', instance.args.isFinalConfirmation); //Save for checking if blank confirmation is required
+             return context.read('/SAPAssetManager/Services/AssetManager.service', `MyWorkOrderOperations(OrderId='${instance.args.WorkOrderId}',OperationNo='${instance.args.OperationId}')`, [], '$expand=OperationMobileStatus_Nav').then(function(result) {
+                 if (result && result.length > 0) {
+                     let operation = result.getItem(0);
+diff --git a/src/metadata/definitions/Rules/Documents/Create/DocumentCreateObjectLink.js b/src/metadata/definitions/Rules/Documents/Create/DocumentCreateObjectLink.js
+index f627c5fb93..8c97c57180 100644
+--- a/src/metadata/definitions/Rules/Documents/Create/DocumentCreateObjectLink.js
++++ b/src/metadata/definitions/Rules/Documents/Create/DocumentCreateObjectLink.js
+@@ -2,11 +2,12 @@ import DocLib from '../DocumentLibrary';
+ import commonLib from '../../Common/Library/CommonLibrary';
+ 
+ export default function DocumentCreateObjectLink(controlProxy) {
+-    let binding = controlProxy.binding;
+-    if (binding['@odata.type'] === '#sap_mobile.MyNotificationHeader' && commonLib.getStateVariable(controlProxy, 'NotificationCategory')) {
++    const binding = commonLib.getPageName(controlProxy) === 'PDFControl' ? commonLib.getStateVariable(controlProxy, 'ServiceReportData') : controlProxy.binding;
++    if (binding && binding['@odata.type'] === '#sap_mobile.MyNotificationHeader' && commonLib.getStateVariable(controlProxy, 'NotificationCategory')) {
+         let value = commonLib.getAppParam(controlProxy,'DOCUMENT',commonLib.getStateVariable(controlProxy, 'NotificationCategory'));
+         return value ? value : '';
+     } else {
++        controlProxy._context.binding = controlProxy.binding || binding;
+         return DocLib.getObjectLink(controlProxy);
+     }
+ }
+diff --git a/src/metadata/definitions/Rules/Documents/DocumentsSectionAddNewVisible.js b/src/metadata/definitions/Rules/Documents/DocumentsSectionAddNewVisible.js
+index a05ea53884..08db6f2ec0 100644
+--- a/src/metadata/definitions/Rules/Documents/DocumentsSectionAddNewVisible.js
++++ b/src/metadata/definitions/Rules/Documents/DocumentsSectionAddNewVisible.js
+@@ -13,5 +13,5 @@ export default async function DocumentsSectionAddNewVisible(context) {
+         }
+     }
+ 
+-    return !IsClassicLayoutEnabled(context) && EnableAttachmentCreate(context) && isNotComplete;
++    return !IsClassicLayoutEnabled(context) && await EnableAttachmentCreate(context) && isNotComplete;
+ }
+diff --git a/src/metadata/definitions/Rules/EWM/Fetch/EWMTaskFetchQueryOptions.js b/src/metadata/definitions/Rules/EWM/Fetch/EWMTaskFetchQueryOptions.js
+index e9f092c805..86f5918b34 100644
+--- a/src/metadata/definitions/Rules/EWM/Fetch/EWMTaskFetchQueryOptions.js
++++ b/src/metadata/definitions/Rules/EWM/Fetch/EWMTaskFetchQueryOptions.js
+@@ -8,7 +8,6 @@ export default function EWMOrderFetchQueryOptions(context) {
+     if (filtersArray) {
+         queryBuilder.filter(`(${filtersArray})`);
+     }
+-    queryBuilder.expand('WarehouseProcessCategory_Nav');
+     return queryBuilder;
+ }
+ 
+diff --git a/src/metadata/definitions/Rules/EWM/WarehouseTask/ListView/WarehouseTaskTags.js b/src/metadata/definitions/Rules/EWM/WarehouseTask/ListView/WarehouseTaskTags.js
+index 41061f95a4..dca93ab1d1 100644
+--- a/src/metadata/definitions/Rules/EWM/WarehouseTask/ListView/WarehouseTaskTags.js
++++ b/src/metadata/definitions/Rules/EWM/WarehouseTask/ListView/WarehouseTaskTags.js
+@@ -1,13 +1,31 @@
+ export default function WarehouseTaskTags(context) {
+-        const binding = context.binding;
+-        const tags = [];
+-    
+-        if (binding?.WarehouseProcessCategory_Nav?.Description) {
+-            tags.push({
+-                Text: context.localizeText('process_category_x', [binding.WarehouseProcessCategory_Nav.Description]),
+-            });
++    const binding = context.binding;
++    const tags = [];
++
++    if (!binding?.ProcCategory) {
++        tags.push({
++            Text: context.localizeText('process_category_x', ['-']),
++        });
++        return tags;
++    }
++
++    return context.read(
++        '/SAPAssetManager/Services/AssetManager.service',
++        'WarehouseProcessCategories',
++        ['Description'],
++        `$filter=ProcCategory eq '${binding.ProcCategory}'`).then(result => {
++        let description = '-';
++        if (result.length > 0) {
++            description = result.getItem(0).Description || '-';
+         }
+-    
++        tags.push({
++            Text: context.localizeText('process_category_x', [description]),
++        });
+         return tags;
++    }).catch(() => {
++        tags.push({
++            Text: context.localizeText('process_category_x', ['-']),
++        });
++        return tags;
++    });
+ }
+-
+diff --git a/src/metadata/definitions/Rules/Extensions/SectionHeaderHeight.js b/src/metadata/definitions/Rules/Extensions/SectionHeaderHeight.js
+index aff64915db..736ef1805e 100644
+--- a/src/metadata/definitions/Rules/Extensions/SectionHeaderHeight.js
++++ b/src/metadata/definitions/Rules/Extensions/SectionHeaderHeight.js
+@@ -72,21 +72,21 @@ export default function SectionHeaderHeight(context, buttonCount) {
+             if (buttonCount === 0) {
+                 height = 104 + baseLineDiff + 2 * 8;
+             } else if (buttonCount === 1) {
+-                height = 152 + baseLineDiff + 2 * 8;
++                height = 186 + baseLineDiff + 2 * 8;
+             }  else if (buttonCount === 2) {
+                 height = 200 + baseLineDiff + 2 * 8;
+             }
+         } else {
+             if (fontScale >= 1.3) {
+-                height = 93 + 2 * 8;
++                height = 100 + 2 * 8;
+             } else if (fontScale >= 1.15) {
+-                height = 88 + 2 * 8;
++                height = 98 + 2 * 8;
+             } else if (fontScale >= 1.0) {
+-                height = 81 + 2 * 8;
++                height = 96 + 2 * 8;
+             } else if (fontScale >= 0.85) {
+-                height = 76 + 2 * 8;
++                height = 94 + 2 * 8;
+             } else {
+-                height = 74 + 2 * 8;
++                height = 92 + 2 * 8;
+             }
+         }
+     }
+diff --git a/src/metadata/definitions/Rules/FunctionalLocation/CreateUpdate/FunctionalLocationEditEnabled.js b/src/metadata/definitions/Rules/FunctionalLocation/CreateUpdate/FunctionalLocationEditEnabled.js
+index e60fde617d..140c2cbfbd 100644
+--- a/src/metadata/definitions/Rules/FunctionalLocation/CreateUpdate/FunctionalLocationEditEnabled.js
++++ b/src/metadata/definitions/Rules/FunctionalLocation/CreateUpdate/FunctionalLocationEditEnabled.js
+@@ -10,9 +10,9 @@ import ODataLibrary from '../../OData/ODataLibrary';
+ * Disable edit if Enable.FL.Edit parameter is set to N
+ * Disable edit of not local if CA_EDIT_TECH_OBJECT is off
+ */
+-export default function FunctionalLocationEditEnabled(context) {
++export default async function FunctionalLocationEditEnabled(context) {
+     if (PersonaLibrary.isWCMOperator(context) || libCom.getAppParam(context, 'USER_AUTHORIZATIONS', 'Enable.FL.Edit') === 'N') {
+         return false;
+     }
+-    return ODataLibrary.hasAnyPendingChanges(context.binding) || (enableAttachmentCreate(context) && enableAttachment(context)) || IsEditTechObjectFeatureEnabled(context);
++    return ODataLibrary.hasAnyPendingChanges(context.binding) || (await enableAttachmentCreate(context) && enableAttachment(context)) || IsEditTechObjectFeatureEnabled(context);
+ }
+diff --git a/src/metadata/definitions/Rules/GuidedWorkFlow/GuidedFlowGenerator.js b/src/metadata/definitions/Rules/GuidedWorkFlow/GuidedFlowGenerator.js
+index 09b8ab4b99..5c470d59ed 100644
+--- a/src/metadata/definitions/Rules/GuidedWorkFlow/GuidedFlowGenerator.js
++++ b/src/metadata/definitions/Rules/GuidedWorkFlow/GuidedFlowGenerator.js
+@@ -79,27 +79,27 @@ export default class GuidedFlowGenerator {
+             Logger.info('parseFlows - identified flow as only one is qualified', flows.getItem(0).FlowID);
+             return flows.getItem(0).FlowID;
+         } else if (flows && flows.length > 0) {
+-            let identifedFlows = [];
++            let identifedFlows = flows;
+             // First filter through feature flows to identify the flows that are relevant to the feature
+-            let featureFlows = this.loopFeatureFlows(flows);
++            let featureFlows = this.loopFeatureFlows(identifedFlows);
+             if (featureFlows && featureFlows.length > 0) {
+                 identifedFlows = featureFlows;
+             }
+             // Then filter through object groups to identify the flows that are relevant to the object groups
+-            identifedFlow = this.identifyFlow(this.loopObjectGroup(flows, identifedFlows, true, true));
++            identifedFlow = this.identifyFlow(this.loopObjectGroup(identifedFlows, true, true));
+             if (!ValidationLibrary.evalIsEmpty(identifedFlow)) {
+                 return identifedFlow;
+             }
+-            identifedFlow = this.identifyFlow(this.loopObjectGroup(flows, identifedFlows, true, false));
++            identifedFlow = this.identifyFlow(this.loopObjectGroup(identifedFlows, true, false));
+             if (!ValidationLibrary.evalIsEmpty(identifedFlow)) {
+                 return identifedFlow;
+             }
+-            identifedFlow = this.identifyFlow(this.loopObjectGroup(flows, identifedFlows, false, true));
++            identifedFlow = this.identifyFlow(this.loopObjectGroup(identifedFlows, false, true));
+             if (!ValidationLibrary.evalIsEmpty(identifedFlow)) {
+                 return identifedFlow;
+             }
+             // Finally filter through the flows to identify the default flow
+-            flows.forEach(flow => {
++            identifedFlows.forEach(flow => {
+                 if (flow.Default === 'X') {
+                     Logger.info('parseFlows - identified default flow', flow.FlowID);
+                     identifedFlow = flow.FlowID;
+@@ -107,7 +107,7 @@ export default class GuidedFlowGenerator {
+             });
+             if (ValidationLibrary.evalIsEmpty(identifedFlow)) {
+                 Logger.info('parseFlows - identified first flow in the list', flows.getItem(0).FlowID);
+-                return flows.getItem(0).FlowID;
++                return identifedFlows.getItem(0).FlowID;
+             }
+         }
+         return identifedFlow;
+@@ -142,7 +142,7 @@ export default class GuidedFlowGenerator {
+      * Parse throguh the flows and filter through object groups to identify the flows
+      * @returns {ObservableArray} flows
+      */
+-    loopObjectGroup(flows, identifedFlows, ObjectGroupFlag, ObjectGroup1Flag) {
++    loopObjectGroup(flows, ObjectGroupFlag, ObjectGroup1Flag) {
+         let objectGroupIdentifiedFlows = [];
+         flows.forEach(flow => {
+             if (ObjectGroupFlag && ObjectGroup1Flag && flow.ObjectGroupEntityProperty && flow.ObjectGroupValue && flow.ObjectGroup1EntityProerty && flow.ObjectGroup1Value) {
+@@ -164,7 +164,7 @@ export default class GuidedFlowGenerator {
+             }
+ 
+         });
+-        return objectGroupIdentifiedFlows.length > 0 ? objectGroupIdentifiedFlows : identifedFlows;
++        return objectGroupIdentifiedFlows.length > 0 ? objectGroupIdentifiedFlows : [];
+     }
+ 
+     evaluateObjectGroup(entityProperty, groupNav, groupValue) {
+diff --git a/src/metadata/definitions/Rules/Inventory/Validation/UpdateMaterialPlantAndStorageLocationFields.js b/src/metadata/definitions/Rules/Inventory/Validation/UpdateMaterialPlantAndStorageLocationFields.js
+index a03014fa35..5661d52470 100644
+--- a/src/metadata/definitions/Rules/Inventory/Validation/UpdateMaterialPlantAndStorageLocationFields.js
++++ b/src/metadata/definitions/Rules/Inventory/Validation/UpdateMaterialPlantAndStorageLocationFields.js
+@@ -55,7 +55,7 @@ export default function UpdateMaterialPlantAndStorageLocationFields(context) {
+     if (MatrialListPicker.length > 0) {
+ 
+         values.plantVaue = SplitReadLink(context.getValue()[0].ReturnValue).Plant;
+-        let query = '$expand=Material,MaterialValuation_Nav,Material/SerialNumbers';
++        let query = '$expand=Material,MaterialValuation_Nav,Material/SerialNumbers,MaterialSLocs';
+         let entitySet = MatrialListPicker[0].ReturnValue;
+         return context.read('/SAPAssetManager/Services/AssetManager.service', entitySet, [], query).then(async result => {
+             if (result && result.length > 0) {
+@@ -90,10 +90,19 @@ export default function UpdateMaterialPlantAndStorageLocationFields(context) {
+                 }
+                 values.storageBinValue = '';
+                 values.uomValue = values.materialPlant.Material.BaseUOM;
++
++                if (values.materialPlant.MaterialSLocs?.length > 0) {
++                    const sloc = common.getListPickerValue(storageLocationListPicker.getValue());
++                    if (sloc) {
++                        const materialSLoc = values.materialPlant.MaterialSLocs.find(slocItem => slocItem.StorageLocation === sloc);
++
++                        values.storageBinValue = materialSLoc ? materialSLoc.StorageBin : '';
++                    }
++                }
+             }
+             settingValue(plant, values.plantVaue, true, true);
+             settingValue(uom, values.uomValue, true, true);
+-            settingValue(storageBin, values.storageBinValue, true, true);
++            settingValue(storageBin, values.storageBinValue, true, !values.storageBinValue);
+             settingValue(autoSerialNumberSwitch, '', flags.serial && move === 'R', flags.serial && move === 'R');
+             settingValue(serialNumButton, '', flags.serial, flags.serial);
+             
+@@ -207,7 +216,7 @@ export default function UpdateMaterialPlantAndStorageLocationFields(context) {
+     function initvalueSetting() {
+         settingValue(batchListPicker, '', flags.batchIndicatorFlag, true);
+         settingValue(batchListPicker, '', flags.batchIndicatorFlag, true);
+-        settingValue(storageBin, values.storageBinValue, true, true);
++        settingValue(storageBin, values.storageBinValue, true, !values.storageBinValue);
+         settingValue(uom, values.uomValue, true, false);
+         valuation.setVisible(flags.valuationFlag);
+         valuation.setValue('');
+diff --git a/src/metadata/definitions/Rules/LAM/LAMAllowEditForLRPFieldsEDT.js b/src/metadata/definitions/Rules/LAM/LAMAllowEditForLRPFieldsEDT.js
+index 1fa6a2156c..af00d2b3d9 100644
+--- a/src/metadata/definitions/Rules/LAM/LAMAllowEditForLRPFieldsEDT.js
++++ b/src/metadata/definitions/Rules/LAM/LAMAllowEditForLRPFieldsEDT.js
+@@ -1,3 +1,4 @@
++import EDTHelper from '../Measurements/Points/EDT/MeasuringPointsEDTHelper';
+ import LAMAllowEditForLRPFields from './LAMAllowEditForLRPFields';
+ 
+ /**
+@@ -6,5 +7,7 @@ import LAMAllowEditForLRPFields from './LAMAllowEditForLRPFields';
+  * @returns Promise: Boolean
+  */
+ export default async function LAMAllowEditForLRPFieldsEDT(context) {
+-    return !(await LAMAllowEditForLRPFields(context));
++    const isAllowed = await LAMAllowEditForLRPFields(context);
++    const isLAM = EDTHelper.isLAMPoint(context.binding);
++    return !(isAllowed && isLAM);
+ }
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceFromEndControl.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceFromEndControl.js
+index d1d3e73e24..0f7da8eef1 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceFromEndControl.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceFromEndControl.js
+@@ -13,11 +13,16 @@ export default async function MeasuringPointsEDTDistanceFromEndControl(context)
+         parameters = distance !== undefined ? {'Value' : distance} : {};
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'EndMarkerDistance',
+         'IsMandatory': false,
+-        'IsReadOnly': true,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/EndMarkerDistance',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTEndPointControl.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTEndPointControl.js
+index bc1da24d7c..1ecbf1cb55 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTEndPointControl.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTEndPointControl.js
+@@ -10,11 +10,16 @@ export default function MeasuringPointsEDTEndPointControl(context) {
+         parameters = EDTHelper.getParentPointLAMNumericControlParameters(context, 'EndPoint');
+     }
+     
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return  {
+         'Type': 'Number',
+         'Name': 'EndPoint',
+         'IsMandatory': false,
+-        'IsReadOnly': false,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/EndPoint',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js
+new file mode 100644
+index 0000000000..dbafc9d7dd
+--- /dev/null
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js
+@@ -0,0 +1,5 @@
++import EDTHelper from '../../MeasuringPointsEDTHelper';
++
++export default function MeasuringPointsEDTIsNotLamPoint(context) {
++    return EDTHelper.isNotLAMPoint(context.binding);
++}
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTLengthControl.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTLengthControl.js
+index d8743e62b3..8a08c7b5fb 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTLengthControl.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTLengthControl.js
+@@ -10,11 +10,16 @@ export default function MeasuringPointsEDTLengthControl(context) {
+         parameters = EDTHelper.getParentPointLAMNumericControlParameters(context, 'Length');
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'Length',
+         'IsMandatory': false,
+-        'IsReadOnly': false,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/Length',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset1Control.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset1Control.js
+index 9b8b62b7d1..3cbcaa939b 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset1Control.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset1Control.js
+@@ -10,11 +10,16 @@ export default function MeasuringPointsEDTOffset1Control(context) {
+         parameters = EDTHelper.getParentPointLAMNumericControlParameters(context, 'Offset1Value');
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'Offset1',
+         'IsMandatory': false,
+-        'IsReadOnly': false,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/Offset1Value',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset2Control.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset2Control.js
+index b13da9cd5d..49cc3cafe7 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset2Control.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTOffset2Control.js
+@@ -10,11 +10,16 @@ export default function MeasuringPointsEDTOffset2Control(context) {
+         parameters = EDTHelper.getParentPointLAMNumericControlParameters(context, 'Offset2Value');
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'Offset2',
+         'IsMandatory': false,
+-        'IsReadOnly': false,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/Offset2Value',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartMarkerDistanceControl.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartMarkerDistanceControl.js
+index 604e2cdaf1..2b5ca371e7 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartMarkerDistanceControl.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartMarkerDistanceControl.js
+@@ -13,11 +13,16 @@ export default async function MeasuringPointsEDTStartMarkerDistanceControl(conte
+         parameters = distance !== undefined ? {'Value' : distance} : {};
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'StartMarkerDistance',
+         'IsMandatory': false,
+-        'IsReadOnly': true,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/StartMarkerDistance',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartPointControl.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartPointControl.js
+index 7ea5a8c9b9..a4b670baa3 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartPointControl.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTStartPointControl.js
+@@ -10,11 +10,16 @@ export default function MeasuringPointsEDTStartPointControl(context) {
+         parameters = EDTHelper.getParentPointLAMNumericControlParameters(context, 'StartPoint');
+     }
+ 
++    const isReadOnly = EDTHelper.isNotLAMPoint(context.binding);
++    if (isReadOnly) {
++        parameters = {};
++    }
++
+     return {
+         'Type': 'Number',
+         'Name': 'StartPoint',
+         'IsMandatory': false,
+-        'IsReadOnly': false,
++        'IsReadOnly': isReadOnly,
+         'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTDistanceOnValueChange.js',
+         'Property': 'LAMObjectDatum_Nav/StartPoint',
+         'Parameters': parameters,
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTEndMarkerValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTEndMarkerValue.js
+index bec830301b..59cf674588 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTEndMarkerValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTEndMarkerValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTEndMarkerValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'EndMarker');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTLinearReferencePatternIdValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTLinearReferencePatternIdValue.js
+index 4a5e3ae59e..c655ea5250 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTLinearReferencePatternIdValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTLinearReferencePatternIdValue.js
+@@ -1,6 +1,8 @@
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTLinearReferencePatternIdValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'LRPId');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTMarkerUomValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTMarkerUomValue.js
+index 0fc404d42e..f458ae665b 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTMarkerUomValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTMarkerUomValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTMarkerUomValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++    
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'MarkerUOM');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1TypeValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1TypeValue.js
+index 55efee0a2b..09d951b998 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1TypeValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1TypeValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTOffset1TypeValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++    
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'Offset1Type');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1UOMValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1UOMValue.js
+index 85f5feec8d..ef4b18e8a7 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1UOMValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset1UOMValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTOffset1UOMValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++    
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'Offset1UOM');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2TypeValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2TypeValue.js
+index 3de062f86d..f582d66b99 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2TypeValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2TypeValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTOffset2TypeValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++    
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'Offset2Type');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2UOMValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2UOMValue.js
+index d8b08576e5..53a49e051a 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2UOMValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTOffset2UOMValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTOffset2UOMValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++    
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'Offset2UOM');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTStartMarkerValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTStartMarkerValue.js
+index a65866ff97..92fddc97db 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTStartMarkerValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTStartMarkerValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTStartMarkerValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'StartMarker');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTUomValue.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTUomValue.js
+index 0a94ba06f6..2a8f50defa 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTUomValue.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/Controls/Values/LAM/MeasuringPointsEDTUomValue.js
+@@ -3,6 +3,8 @@ import MeasuringPointLibrary from '../../../../../MeasuringPointLibrary';
+ import EDTHelper from '../../../MeasuringPointsEDTHelper';
+ 
+ export default function MeasuringPointsEDTUomValue(context) {
++    if (EDTHelper.isNotLAMPoint(context.binding)) return '';
++
+     let measurements = context.binding.MeasurementDocs;
+     let latestDoc = EDTHelper.getLatestLocalMeasurementDoc(context, measurements);
+     let value = EDTHelper.getLAMPropertyValue(context, latestDoc.LAMObjectDatum_Nav, 'UOM');
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTHelper.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTHelper.js
+index 0031e38957..afc297d13b 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTHelper.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTHelper.js
+@@ -166,13 +166,20 @@ export default class EDTHelper {
+ 
+         if (points && points.length) {
+             isVisible = points.some(point => {
+-                return point.PointType === 'L';
++                return EDTHelper.isLAMPoint(point);
+             });
+         }
+ 
+         return isVisible;
+     }
+ 
++    static isLAMPoint(point) {
++        return point?.PointType === 'L';
++    }
++
++    static isNotLAMPoint(point) {
++        return point?.PointType !== 'L';
++    }
+ 
+     static isReadingValueMandatory(point, latestDoc) {
+         let isMandatory = true;
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageMetadata.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageMetadata.js
+index 7fab428619..329b1c67ad 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageMetadata.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageMetadata.js
+@@ -353,7 +353,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'Button',
+                 'Name': 'CalculateLengthButton',
+                 'IsMandatory': false,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'Property': '',
+                 'Parameters': {
+                     'Value': '$(L, calculate)',
+@@ -366,7 +366,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'ListPicker',
+                 'Name': 'UOM',
+                 'IsMandatory': true,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+                 'Property': 'LAMObjectDatum_Nav/UOM',
+                 'Parameters': {
+@@ -492,7 +492,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'ListPicker',
+                 'Name': 'Offset1Type',
+                 'IsMandatory': false,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+                 'Property': 'LAMObjectDatum_Nav/Offset1Type',
+                 'Parameters': {
+@@ -524,7 +524,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'ListPicker',
+                 'Name': 'Offset1UOM',
+                 'IsMandatory': false,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+                 'Property': 'LAMObjectDatum_Nav/Offset1UOM',
+                 'Parameters': {
+@@ -555,7 +555,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'ListPicker',
+                 'Name': 'Offset2Type',
+                 'IsMandatory': false,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+                 'Property': 'LAMObjectDatum_Nav/Offset2Type',
+                 'Parameters': {
+@@ -587,7 +587,7 @@ export function GetLAMCells(clientAPI, points) {
+                 'Type': 'ListPicker',
+                 'Name': 'Offset2UOM',
+                 'IsMandatory': false,
+-                'IsReadOnly': false,
++                'IsReadOnly': '/SAPAssetManager/Rules/Measurements/Points/EDT/Controls/LAM/MeasuringPointsEDTIsNotLamPoint.js',
+                 'OnValueChange': '/SAPAssetManager/Rules/Measurements/Points/EDT/MeasuringPointsEDTOnValueChange.js',
+                 'Property': 'LAMObjectDatum_Nav/Offset2UOM',
+                 'Parameters': {
+diff --git a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageOnLoaded.js b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageOnLoaded.js
+index fdaca77bd8..886318ac27 100644
+--- a/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageOnLoaded.js
++++ b/src/metadata/definitions/Rules/Measurements/Points/EDT/MeasuringPointsEDTPageOnLoaded.js
+@@ -3,6 +3,7 @@ import { Filterable } from '../../../Common/Filterable';
+ export default async function MeasuringPointsEDTPageOnLoaded(context) {
+     let filterable = new Filterable(context);
+ 	context.getClientData().Filterable = filterable;
++    context.getClientData().FilterValues = {};
+ 
+     let filters = context.evaluateTargetPathForAPI('#Page:-Previous').getClientData().filters;
+     context.evaluateTargetPathForAPI('#Page:-Current').getClientData().filters = filters;
+diff --git a/src/metadata/definitions/Rules/Meter/CreateUpdate/BatchEquipmentNum.js b/src/metadata/definitions/Rules/Meter/CreateUpdate/BatchEquipmentNum.js
+index 7b9b0b5e40..6380ec17be 100644
+--- a/src/metadata/definitions/Rules/Meter/CreateUpdate/BatchEquipmentNum.js
++++ b/src/metadata/definitions/Rules/Meter/CreateUpdate/BatchEquipmentNum.js
+@@ -1,3 +1,6 @@
++
+ export default function BatchEquipmentNum(context) {
+-    return context.binding.BatchEquipmentNum ? context.binding.BatchEquipmentNum : context.getClientData().BatchEquipmentNum;
++    const pageProxy = context.getPageProxy();
++    const binding = pageProxy.binding;
++    return binding.BatchEquipmentNum ? binding.BatchEquipmentNum : pageProxy.getClientData().BatchEquipmentNum;
+ }
+diff --git a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterCreateUpdateChangeSet.js b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterCreateUpdateChangeSet.js
+index d8ad861070..b788f2c3d1 100644
+--- a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterCreateUpdateChangeSet.js
++++ b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterCreateUpdateChangeSet.js
+@@ -83,8 +83,8 @@ function setBatchEquipmentNum(context, meterTransactionType) {
+     const REP_INST_EDIT = context.getGlobalDefinition('/SAPAssetManager/Globals/Meter/ReplaceInstallEditMeterType.global').getValue();
+     const REP_INST = context.getGlobalDefinition('/SAPAssetManager/Globals/Meter/ReplaceInstallMeterType.global').getValue();
+ 
+-    if (meterTransactionType === REP_INST || meterTransactionType === REP_INST_EDIT) {
+-        context.binding.BatchEquipmentNum = context.binding.Workorder_Nav.HeaderEquipment;
++    if ((meterTransactionType === REP_INST || meterTransactionType === REP_INST_EDIT)) {
++        context.binding.BatchEquipmentNum = context.binding.Workorder_Nav.HeaderEquipment || context.binding.BatchEquipmentNum;
+     } else {
+         let meterControl = libCommon.getTargetPathValue(context, '#Control:MeterLstPkr/#Value');
+         context.binding.BatchEquipmentNum = libCommon.getListPickerValue(meterControl);
+diff --git a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstall.js b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstall.js
+index 4adb964e13..7aa2e9aa66 100644
+--- a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstall.js
++++ b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstall.js
+@@ -3,6 +3,7 @@ import meterDetailsOnReturn from '../../WorkOrders/Meter/MeterDetailsOnReturn';
+ import libCommon from '../../Common/Library/CommonLibrary';
+ import ExecuteActionWithAutoSync from '../../ApplicationEvents/AutoSync/ExecuteActionWithAutoSync';
+ import MeterSectionLibrary from '../Common/MeterSectionLibrary';
++import MeterReplaceInstallNav from './MeterReplaceInstallNav';
+ 
+ export default function MeterReplaceInstall(context) {
+     let meterTransactionType = libMeter.getMeterTransactionType(context);
+@@ -15,17 +16,7 @@ export default function MeterReplaceInstall(context) {
+                 return context.read('/SAPAssetManager/Services/AssetManager.service', OrderISULink['@odata.readLink'], [],'$expand=Device_Nav/RegisterGroup_Nav,Device_Nav/DeviceCategory_Nav,Device_Nav/Equipment_Nav/ObjectStatus_Nav/SystemStatus_Nav,DeviceLocation_Nav/FuncLocation_Nav/Address/AddressCommunication,ConnectionObject_Nav/FuncLocation_Nav/Address/AddressCommunication,Workorder_Nav/OrderISULinks').then(function(readOrder) {
+                     const hasInstalledMeter = meterWasReplacedWithInstallation(context, batchEquipmentNum);
+                     if (readOrder.getItem(0) && !hasInstalledMeter) {
+-                        return context.executeAction('/SAPAssetManager/Actions/Meters/ReplaceDialog.action').then(function(result) {
+-                            if (result.data === true) {
+-                                let order = readOrder.getItem(0);
+-                                order.BatchEquipmentNum = batchEquipmentNum;
+-                                order.OrderISULink = OrderISULink;
+-                                context.currentPage.context.clientAPI.setActionBinding(order);
+-                                libMeter.setMeterTransactionType(context, 'REP_INST');
+-                                return context.executeAction('/SAPAssetManager/Actions/Meters/CreateUpdate/MeterCreateUpdateNav.action');
+-                            }
+-                            return meterDetailsOnReturn(context);
+-                        });
++                        return MeterReplaceInstallNav(context, readOrder.getItem(0), batchEquipmentNum, OrderISULink);
+                     }
+                     return ExecuteActionWithAutoSync(context, '/SAPAssetManager/Actions/Meters/CreateUpdate/MeterReadingsCreateUpdateChangeSetSuccess.action').then( ()=> {
+                         libCommon.setStateVariable(context, 'METERREADINGOBJ', '');
+diff --git a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstallNav.js b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstallNav.js
+new file mode 100644
+index 0000000000..7197014b49
+--- /dev/null
++++ b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceInstallNav.js
+@@ -0,0 +1,18 @@
++import libMeter from '../Common/MeterLibrary';
++import meterDetailsOnReturn from '../../WorkOrders/Meter/MeterDetailsOnReturn';
++
++export default async function MeterReplaceInstallNav(context, customBinding, batchEquipmentNum, orderISULink) {
++    const proceedWithMeterInstallation = await context.executeAction('/SAPAssetManager/Actions/Meters/ReplaceDialog.action').then(result => result.data === true);
++
++    if (proceedWithMeterInstallation) {
++        let binding = customBinding;
++        binding.BatchEquipmentNum = batchEquipmentNum;
++        binding.OrderISULink = orderISULink;
++        context.currentPage.context.clientAPI.setActionBinding(binding);
++        
++        libMeter.setMeterTransactionType(context, 'REP_INST');
++        return context.executeAction('/SAPAssetManager/Actions/Meters/CreateUpdate/MeterCreateUpdateNav.action');
++    }
++
++    return meterDetailsOnReturn(context);
++}
+diff --git a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceUpdateNav.js b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceUpdateNav.js
+index 8aff711a70..8470fd816d 100644
+--- a/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceUpdateNav.js
++++ b/src/metadata/definitions/Rules/Meter/CreateUpdate/MeterReplaceUpdateNav.js
+@@ -3,6 +3,8 @@ import libMeter from '../../Meter/Common/MeterLibrary';
+ import libTelemetry from '../../Extensions/EventLoggers/Telemetry/TelemetryLibrary';
+ import MeterSectionLibrary from '../Common/MeterSectionLibrary';
+ import meterReplaceInstallUpdateNav from './MeterReplaceInstallUpdateNav';
++import { meterWasReplacedWithInstallation } from './MeterReplaceInstall';
++import MeterReplaceInstallNav from './MeterReplaceInstallNav';
+ 
+ export default function MeterReplaceUpdateNav(context) {
+     const replaceBinding = MeterSectionLibrary.getMeterReplaceBinding(context);
+@@ -19,6 +21,11 @@ export default function MeterReplaceUpdateNav(context) {
+             if (isuLinks.length === 1 && libMeter.isLocal(orderISULink) && libMeter.isProcessed(orderISULink)) {
+                 return meterReplaceInstallUpdateNav(context, replaceBinding);
+             } else {
++                const hasInstalledMeter = meterWasReplacedWithInstallation(context, binding.EquipmentNum);
++                if (libMeter.isLocal(binding) && libMeter.isProcessed(binding) && !hasInstalledMeter) { // if meter was replaced but new meter was not install, proceed with installation
++                    return MeterReplaceInstallNav(context, binding, binding.EquipmentNum, binding);
++                }
++
+                 libMeter.setMeterTransactionType(context);
+                 //set the CHANGSET flag to true
+                 libCommon.setOnChangesetFlag(context, true);
+diff --git a/src/metadata/definitions/Rules/MobileStatus/CompleteMobileStatusAction.js b/src/metadata/definitions/Rules/MobileStatus/CompleteMobileStatusAction.js
+index eb547b0957..b20681c8bb 100644
+--- a/src/metadata/definitions/Rules/MobileStatus/CompleteMobileStatusAction.js
++++ b/src/metadata/definitions/Rules/MobileStatus/CompleteMobileStatusAction.js
+@@ -175,6 +175,9 @@ export default class CompleteMobileStatusAction extends MobileStatusAction {
+                                         'ReadLink' : mobileInstance.MobileStatusReadLink,
+                                     },
+                                     'UpdateLinks': MobileStatusReviewUpdateLinks(context),
++                                    'Headers': {
++                                        'OfflineOData.TransactionID': headerObj.OrderId,
++                                    },
+                                 },
+                             });
+                         }
+@@ -208,6 +211,7 @@ export default class CompleteMobileStatusAction extends MobileStatusAction {
+                             }],
+                             'Headers': {
+                                 'Transaction.Ignore': transactionIgnore,
++                                'OfflineOData.TransactionID': headerObj.OrderId,
+                             },
+                         }};
+                         //We want the Usage Decision to go up in the same batch as WorkOrder Complete. So we will add the OfflineOData.TransactionID only for this scenario.
+diff --git a/src/metadata/definitions/Rules/MobileStatus/MobileStatusUpdateOverride.js b/src/metadata/definitions/Rules/MobileStatus/MobileStatusUpdateOverride.js
+index 4d8b52ef24..28ff2c8047 100644
+--- a/src/metadata/definitions/Rules/MobileStatus/MobileStatusUpdateOverride.js
++++ b/src/metadata/definitions/Rules/MobileStatus/MobileStatusUpdateOverride.js
+@@ -1,6 +1,7 @@
+ import libCom from '../Common/Library/CommonLibrary';
+ import libClock from '../ClockInClockOut/ClockInClockOutLibrary';
+ import MobileStatusOperationObjectType from './MobileStatusOperationObjectType';
++import personaLibrary from '../Persona/PersonaLibrary';
+ 
+ export default function MobileStatusUpdateOverride(context, status, mobileStatusNavLink, successAction, actionBinding) {
+     let extendedProperties = {};
+@@ -43,6 +44,11 @@ export default function MobileStatusUpdateOverride(context, status, mobileStatus
+         updateMode = 'Replace'; //Force all properties to be passed for CICO feature so the same status can go up back-to-back if necessary
+     }
+ 
++    if (personaLibrary.isFieldServiceTechnicianPro(context) && libCom.getStateVariable(context, 'FSTProMeterReconnection') === true) {
++        updateMode = 'Replace'; //Force all properties to be passed for FSTProMeterReconnection
++        libCom.removeStateVariable(context, 'FSTProMeterReconnection');
++    }
++
+     const headers = {
+         'OfflineOData.NonMergeable': true,
+         'Transaction.Ignore': ignore,
+diff --git a/src/metadata/definitions/Rules/Notifications/CreateUpdate/NotificationUpdateMalfunctionEndOnPageLoad.js b/src/metadata/definitions/Rules/Notifications/CreateUpdate/NotificationUpdateMalfunctionEndOnPageLoad.js
+index 23810eeaff..3a3b2b0fbd 100644
+--- a/src/metadata/definitions/Rules/Notifications/CreateUpdate/NotificationUpdateMalfunctionEndOnPageLoad.js
++++ b/src/metadata/definitions/Rules/Notifications/CreateUpdate/NotificationUpdateMalfunctionEndOnPageLoad.js
+@@ -6,17 +6,17 @@ import IsCompleteAction from '../../WorkOrders/Complete/IsCompleteAction';
+ export default async function NotificationUpdateMalfunctionEndOnPageLoad(context) {
+     SetUpAttachmentTypes(context);
+     let binding = context.getBindingObject();
++     //Malfunction date/time
+     let formCellContainer = context.getControl('FormCellContainer');
++    let startDate = formCellContainer.getControl('MalfunctionStartDatePicker');
++    let startTime = formCellContainer.getControl('MalfunctionStartTimePicker');
++    let endDate = formCellContainer.getControl('MalfunctionEndDatePicker');
++    let endTime = formCellContainer.getControl('MalfunctionEndTimePicker');
++    let startSwitch = formCellContainer.getControl('BreakdownStartSwitch');
++    let endSwitch = formCellContainer.getControl('BreakdownEndSwitch');
++    let effectControl = formCellContainer.getControl('EffectListPicker');
+ 
+     if (IsCompleteAction(context)) {
+-        //Malfunction date/time
+-        let startDate = formCellContainer.getControl('MalfunctionStartDatePicker');
+-        let startTime = formCellContainer.getControl('MalfunctionStartTimePicker');
+-        let endDate = formCellContainer.getControl('MalfunctionEndDatePicker');
+-        let endTime = formCellContainer.getControl('MalfunctionEndTimePicker');
+-        let startSwitch = formCellContainer.getControl('BreakdownStartSwitch');
+-        let endSwitch = formCellContainer.getControl('BreakdownEndSwitch');
+-        let effectControl = formCellContainer.getControl('EffectListPicker');
+         let breakdownIndicator = !!binding.BreakdownIndicator;
+ 
+         if (breakdownIndicator) { //Breakdown has been set, so enable and populate related fields during consolidated complete
+@@ -44,11 +44,31 @@ export default async function NotificationUpdateMalfunctionEndOnPageLoad(context
+                 endTime.setValue(new OffsetODataDate(context, binding.MalfunctionEndDate, binding.MalfunctionEndTime).date());
+             }
+         }
++        const itemStepData = await GetNotificationItemStepData(context);
++        formCellContainer.getControl('ItemDescription').setValue(itemStepData.Item?.ItemText || '');
++        formCellContainer.getControl('PartGroupLstPkr').setValue(itemStepData.Item?.ObjectPartCodeGroup || '');
++        formCellContainer.getControl('PartDetailsLstPkr').setValue(itemStepData.Item?.ObjectPart || '');
++        formCellContainer.getControl('DamageGroupLstPkr').setValue(itemStepData.Item?.CodeGroup || '');
++        formCellContainer.getControl('DamageDetailsLstPkr').setValue(itemStepData.Item?.DamageCode || '');
++        formCellContainer.getControl('CauseDescription').setValue(itemStepData.Cause?.CauseText || '');
++        formCellContainer.getControl('CauseGroupLstPkr').setValue(itemStepData.Cause?.CauseCodeGroup || '');
++        formCellContainer.getControl('CodeLstPkr').setValue(itemStepData.Cause?.CauseCode || '');
++        formCellContainer.getControl('CauseNote').setValue(itemStepData.CauseLongText?.TextString || '');
++        formCellContainer.getControl('ItemNote').setValue(itemStepData.ItemLongText?.TextString || '');
++
+     } else {
++        if (binding?.BreakdownIndicator) {
++            startDate.setVisible(true);
++            startTime.setVisible(true);
++            endDate.setVisible(true);
++            endTime.setVisible(true);
++            startSwitch.setVisible(true);
++            endSwitch.setVisible(true);
++            effectControl.setVisible(true);
++        }
++
+         //Offset for local timezone
+         if (binding.MalfunctionStartDate) {
+-            let startDate = formCellContainer.getControl('MalfunctionStartDatePicker');
+-            let startTime = formCellContainer.getControl('MalfunctionStartTimePicker');
+             formCellContainer.getControl('BreakdownStartSwitch').setValue(true);
+             startDate.setEditable(true);
+             startTime.setEditable(true);
+@@ -57,8 +77,6 @@ export default async function NotificationUpdateMalfunctionEndOnPageLoad(context
+         }
+ 
+         if (binding.MalfunctionEndDate) {
+-            let endDate = formCellContainer.getControl('MalfunctionEndDatePicker');
+-            let endTime = formCellContainer.getControl('MalfunctionEndTimePicker');
+             formCellContainer.getControl('BreakdownEndSwitch').setValue(true);
+             endDate.setEditable(true);
+             endTime.setEditable(true);
+@@ -66,16 +84,5 @@ export default async function NotificationUpdateMalfunctionEndOnPageLoad(context
+             endTime.setValue(new OffsetODataDate(context, binding.MalfunctionEndDate, binding.MalfunctionEndTime).date());
+         }
+     }
+-    
+-    const itemStepData = await GetNotificationItemStepData(context);
+-    formCellContainer.getControl('ItemDescription').setValue(itemStepData.Item?.ItemText || '');
+-    formCellContainer.getControl('PartGroupLstPkr').setValue(itemStepData.Item?.ObjectPartCodeGroup || '');
+-    formCellContainer.getControl('PartDetailsLstPkr').setValue(itemStepData.Item?.ObjectPart || '');
+-    formCellContainer.getControl('DamageGroupLstPkr').setValue(itemStepData.Item?.CodeGroup || '');
+-    formCellContainer.getControl('DamageDetailsLstPkr').setValue(itemStepData.Item?.DamageCode || '');
+-    formCellContainer.getControl('CauseDescription').setValue(itemStepData.Cause?.CauseText || '');
+-    formCellContainer.getControl('CauseGroupLstPkr').setValue(itemStepData.Cause?.CauseCodeGroup || '');
+-    formCellContainer.getControl('CodeLstPkr').setValue(itemStepData.Cause?.CauseCode || '');
+-    formCellContainer.getControl('CauseNote').setValue(itemStepData.CauseLongText?.TextString || '');
+-    formCellContainer.getControl('ItemNote').setValue(itemStepData.ItemLongText?.TextString || '');
++
+ }
+diff --git a/src/metadata/definitions/Rules/Notifications/MobileStatus/NotificationStatusUpdateSequenceClass.js b/src/metadata/definitions/Rules/Notifications/MobileStatus/NotificationStatusUpdateSequenceClass.js
+index 7564f57677..7dc3253c90 100644
+--- a/src/metadata/definitions/Rules/Notifications/MobileStatus/NotificationStatusUpdateSequenceClass.js
++++ b/src/metadata/definitions/Rules/Notifications/MobileStatus/NotificationStatusUpdateSequenceClass.js
+@@ -21,6 +21,7 @@ export const SEQUENCE_ITEMS_NAMES = {
+     CONFIRM_STATUS_CHANGE: 'CONFIRM_STATUS_CHANGE',
+     ACTIONS_RESULTS_CREATE: 'ACTIONS_RESULTS_CREATE',
+     MOBILE_STATUS_UPDATE: 'MOBILE_STATUS_UPDATE',
++    MOBILE_STATUS_HISTORY: 'MOBILE_STATUS_HISTORY',
+     TOOLBAR_REFRESH: 'TOOLBAR_REFRESH',
+     SUCCESS_MESSAGE: 'SUCCESS_MESSAGE',
+     AUTO_SYNC: 'AUTO_SYNC',
+@@ -70,6 +71,10 @@ export default class NotificationStatusUpdateSequenceClass {
+                 Name: SEQUENCE_ITEMS_NAMES.MOBILE_STATUS_UPDATE,
+                 Function: libThis.executeMobileStatusUpdateAction.bind(null, context, status, binding),
+             },
++            {
++                Name: SEQUENCE_ITEMS_NAMES.MOBILE_STATUS_HISTORY,
++                Rule: '/SAPAssetManager/Rules/MobileStatus/MobileStatusHistoryCreate.js',
++            },
+             {
+                 Name: SEQUENCE_ITEMS_NAMES.TOOLBAR_REFRESH,
+                 Rule: '/SAPAssetManager/Rules/Common/DetailsPageToolbar/ToolbarRefresh.js',
+@@ -123,6 +128,10 @@ export default class NotificationStatusUpdateSequenceClass {
+                 Name: SEQUENCE_ITEMS_NAMES.MOBILE_STATUS_UPDATE,
+                 Function: libThis.executeMobileStatusUpdateAction.bind(null, context, status, binding),
+             },
++            {
++                Name: SEQUENCE_ITEMS_NAMES.MOBILE_STATUS_HISTORY,
++                Rule: '/SAPAssetManager/Rules/MobileStatus/MobileStatusHistoryCreate.js',
++            },
+             {
+                 Name: SEQUENCE_ITEMS_NAMES.HIDE_ACTION_BAR_ITEMS,
+                 Function: libThis.hideActionBarItemsAfterCompletion.bind(null, context),
+diff --git a/src/metadata/definitions/Rules/Notifications/NotificationsListViewQueryOption.js b/src/metadata/definitions/Rules/Notifications/NotificationsListViewQueryOption.js
+index adf7f603ee..45852fc6c0 100644
+--- a/src/metadata/definitions/Rules/Notifications/NotificationsListViewQueryOption.js
++++ b/src/metadata/definitions/Rules/Notifications/NotificationsListViewQueryOption.js
+@@ -15,7 +15,7 @@ export default async function NotificationsListViewQueryOption(context) {
+ 
+     let typesQueryOption = await notificationsListGetTypesQueryOption(context);
+     let queryBuilder = context.dataQueryBuilder();
+-    queryBuilder.expand('WorkOrder,NotifPriority,NotifMobileStatus_Nav,NotifDocuments,NotifDocuments/Document,HeaderLongText,FunctionalLocation,Equipment,NotifMobileStatus_Nav/OverallStatusCfg_Nav,Tasks,Activities,Items,Items/ItemActivities,Items/ItemCauses,Items/ItemTasks');
++    queryBuilder.expand('Effect_Nav,WorkOrder,NotifPriority,NotifMobileStatus_Nav,NotifDocuments,NotifDocuments/Document,HeaderLongText,FunctionalLocation,Equipment,NotifMobileStatus_Nav/OverallStatusCfg_Nav,Tasks,Activities,Items,Items/ItemActivities,Items/ItemCauses,Items/ItemTasks');
+     queryBuilder.orderBy('Priority','NotificationNumber');
+     if (phaseModel(context)) {
+         let phaseModelNavlinks = phaseModelExpands('QMI');
+diff --git a/src/metadata/definitions/Rules/OData/ODataLibrary.js b/src/metadata/definitions/Rules/OData/ODataLibrary.js
+index a4348c9ec9..2f8b798146 100644
+--- a/src/metadata/definitions/Rules/OData/ODataLibrary.js
++++ b/src/metadata/definitions/Rules/OData/ODataLibrary.js
+@@ -30,6 +30,11 @@ export default class {
+     }
+ 
+     static hasAnyPendingChanges(binding) {
+-        return Object.prototype.hasOwnProperty.call(binding, '@sap.hasPendingChanges') || Object.prototype.hasOwnProperty.call(binding, '@sap.inErrorState');
++        if (binding) {
++            return Object.prototype.hasOwnProperty.call(binding, '@sap.hasPendingChanges') || Object.prototype.hasOwnProperty.call(binding, '@sap.inErrorState');
++        } else {
++            return false;
++        }
++
+     }
+ }
+diff --git a/src/metadata/definitions/Rules/Parts/Issue/PartIssueNav.js b/src/metadata/definitions/Rules/Parts/Issue/PartIssueNav.js
+index 37aef1a36a..691a9bfa78 100644
+--- a/src/metadata/definitions/Rules/Parts/Issue/PartIssueNav.js
++++ b/src/metadata/definitions/Rules/Parts/Issue/PartIssueNav.js
+@@ -3,6 +3,8 @@ import ManageDeepLink from '../../DeepLinks/ManageDeepLink';
+ import TelemetryLibrary from '../../Extensions/EventLoggers/Telemetry/TelemetryLibrary';
+ 
+ export default function PartIssueNav(context) {
++    context.getPageProxy().getClientData().PartIssueNav = true;
++
+     let binding = context.getPageProxy().getActionBinding() || context.binding;
+     let textItemCode = libCommon.getAppParam(context, 'PART', 'TextItemCategory');
+     let action = '/SAPAssetManager/Actions/Parts/PartIssueNotEditableMessage.action';
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/Details/ServiceOrderNoteSectionFooterAttributeLabel.js b/src/metadata/definitions/Rules/ServiceOrders/Details/ServiceOrderNoteSectionFooterAttributeLabel.js
+new file mode 100644
+index 0000000000..d2d8fe9877
+--- /dev/null
++++ b/src/metadata/definitions/Rules/ServiceOrders/Details/ServiceOrderNoteSectionFooterAttributeLabel.js
+@@ -0,0 +1,5 @@
++import CommonLibrary from '../../Common/Library/CommonLibrary';
++
++export default function ServiceOrderNoteSectionFooterAttributeLabel(context) {
++    return CommonLibrary.getEntitySetCount(context, `${context.getPageProxy().binding['@odata.readLink']}/LongText_Nav`, "$filter=TextString ne ''");
++}
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/ServiceContracts/ServiceContractDetailsNav.js b/src/metadata/definitions/Rules/ServiceOrders/ServiceContracts/ServiceContractDetailsNav.js
+index 797d823968..91058e5025 100644
+--- a/src/metadata/definitions/Rules/ServiceOrders/ServiceContracts/ServiceContractDetailsNav.js
++++ b/src/metadata/definitions/Rules/ServiceOrders/ServiceContracts/ServiceContractDetailsNav.js
+@@ -1,14 +1,15 @@
+ import Logger from '../../Log/Logger';
+ 
+ export default function ServiceContractDetailsNav(context) {
+-    const type = context.binding['@odata.type'];
++    const binding = context.getPageProxy().binding;
++    const type = binding['@odata.type'];
+     let filter = 'S4ServiceContract_Nav';
+     let expand = '$expand=S4ServiceContract_Nav,S4ServiceContract_Nav/ContactPerson_Nav,S4ServiceContract_Nav/EmpResp_Nav,S4ServiceContract_Nav/Customer_Nav';
+     if (type === '#sap_mobile.S4ServiceItem') {
+         filter = 'S4ServiceContractItem_Nav';
+         expand = '$expand=S4ServiceContractItem_Nav/Contract_Nav,S4ServiceContractItem_Nav/Contract_Nav/ContactPerson_Nav,S4ServiceContractItem_Nav/Contract_Nav/EmpResp_Nav,S4ServiceContractItem_Nav/Contract_Nav/Customer_Nav';
+     }
+-    return context.read('/SAPAssetManager/Services/AssetManager.service', context.binding['@odata.readLink'] + '/TransHistories_Nav', [], `$filter=sap.entityexists(${filter})&${expand}`).then(results => {
++    return context.read('/SAPAssetManager/Services/AssetManager.service', binding['@odata.readLink'] + '/TransHistories_Nav', [], `$filter=sap.entityexists(${filter})&${expand}`).then(results => {
+         if (results.length > 0) {
+             if (type === '#sap_mobile.S4ServiceItem') {
+                 context.getPageProxy().setActionBinding(results.getItem(0).S4ServiceContractItem_Nav.Contract_Nav);
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemDetailsPageOnReturning.js b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemDetailsPageOnReturning.js
+index 52680b7429..7d028ce42a 100644
+--- a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemDetailsPageOnReturning.js
++++ b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemDetailsPageOnReturning.js
+@@ -1,6 +1,7 @@
+ import ToolbarRefresh from '../../Common/DetailsPageToolbar/ToolbarRefresh';
+ import IsIOS from '../../Common/IsIOS';
+ import PersonalizationPreferences from '../../UserPreferences/PersonalizationPreferences';
++import ServiceItemTableEntitySet from './EDT/ServiceItemTableEntitySet';
+ import SubServiceItemQueryOptions from './SubItem/SubServiceItemQueryOptions';
+ 
+ export default function ServiceItemDetailsPageOnReturning(context) {
+@@ -14,19 +15,38 @@ export async function resetSubItemsEdtTable(context) {
+         const subItemsEDTSection = sectionedTable.getSection('ServiceSubItemsTableSection');
+         const subItemsObjectTableSection = sectionedTable.getSection('ServiceSubItems');
+ 
+-        const itemsCount = await context.count('/SAPAssetManager/Services/AssetManager.service', 'S4ServiceItems', SubServiceItemQueryOptions(context, false, false));
++        if (subItemsObjectTableSection && subItemsEDTSection) {
++            const itemsCount = await context.count('/SAPAssetManager/Services/AssetManager.service', 'S4ServiceItems', SubServiceItemQueryOptions(context, false, false));
++            switchItemsSectionsVisibility(context, itemsCount, subItemsEDTSection, subItemsObjectTableSection);
++        }
++    }
++}
++
++export async function resetItemsEdtTable(context) {
++    if (await PersonalizationPreferences.isServiceItemTableView(context)) {
++        const sectionedTable = context.getControl('SectionedTable');
++        const itemsEDTSection = sectionedTable.getSection('ServiceItemsTableSection');
++        const itemsObjectTableSection = sectionedTable.getSection('ServiceItems');
++
++        if (itemsObjectTableSection && itemsEDTSection) {
++            const itemsCount = await context.count('/SAPAssetManager/Services/AssetManager.service', ServiceItemTableEntitySet(context), '');
+ 
+-        if (itemsCount === 0) {
+-            subItemsEDTSection.setVisible(false);
+-            subItemsObjectTableSection.setVisible(true);
+-        } else {
+-            subItemsObjectTableSection.setVisible(false);
+-            subItemsEDTSection.setVisible(true).then(() => {
+-                const edtExtension = subItemsEDTSection?.getExtension();
+-                if (edtExtension && IsIOS(context)) {
+-                    edtExtension.onCreate();
+-                }
+-            });
++            switchItemsSectionsVisibility(context, itemsCount, itemsEDTSection, itemsObjectTableSection);
+         }
+     }
+ }
++
++function switchItemsSectionsVisibility(context, itemsCount, itemsEDTSection, itemsObjectTableSection) {
++    if (itemsCount === 0) {
++        itemsEDTSection.setVisible(false);
++        itemsObjectTableSection.setVisible(true);
++    } else {
++        itemsObjectTableSection.setVisible(false);
++        itemsEDTSection.setVisible(true).then(() => {
++            const edtExtension = itemsEDTSection?.getExtension();
++            if (edtExtension && IsIOS(context)) {
++                edtExtension.onCreate();
++            }
++        });
++    }
++}
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemListViewVisible.js b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemListViewVisible.js
+index c3fe228b5b..3c1906a3f6 100644
+--- a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemListViewVisible.js
++++ b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemListViewVisible.js
+@@ -1,9 +1,15 @@
+ import PersonalizationPreferences from '../../UserPreferences/PersonalizationPreferences';
++import ServiceItemTableEntitySet from './EDT/ServiceItemTableEntitySet';
+ 
+ /**
+ * Return visibility of the section based on current service items view preference
+ * @param {IClientAPI} context
+ */
+-export default function ServiceItemTableViewVisible(context) {
+-    return PersonalizationPreferences.isServiceItemListView(context);
++export default async function ServiceItemListViewVisible(context) {
++    if (await PersonalizationPreferences.isServiceItemTableView(context)) {
++        const itemsCount = await context.count('/SAPAssetManager/Services/AssetManager.service', ServiceItemTableEntitySet(context.getPageProxy()), '');
++        return itemsCount === 0;
++    }
++
++    return true;
+ }
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemTableViewVisible.js b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemTableViewVisible.js
+index ca84aeaa10..322c1d3d7c 100644
+--- a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemTableViewVisible.js
++++ b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/ServiceItemTableViewVisible.js
+@@ -1,9 +1,15 @@
+ import PersonalizationPreferences from '../../UserPreferences/PersonalizationPreferences';
++import ServiceItemTableEntitySet from './EDT/ServiceItemTableEntitySet';
+ 
+ /**
+-* Return visibility of the section based on current service items biew preference
++* Return visibility of the section based on current service items view preference
+ * @param {IClientAPI} context
+ */
+-export default function ServiceItemTableViewVisible(context) {
+-    return PersonalizationPreferences.isServiceItemTableView(context);
++export default async function ServiceItemTableViewVisible(context) {
++    if (await PersonalizationPreferences.isServiceItemTableView(context)) {
++        const itemsCount = await context.count('/SAPAssetManager/Services/AssetManager.service', ServiceItemTableEntitySet(context.getPageProxy()), '');
++        return itemsCount !== 0;
++    }
++
++    return false;
+ }
+diff --git a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/SubItem/SubItemDiscardAction.js b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/SubItem/SubItemDiscardAction.js
+index cbb609760f..80e14e0200 100644
+--- a/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/SubItem/SubItemDiscardAction.js
++++ b/src/metadata/definitions/Rules/ServiceOrders/ServiceItems/SubItem/SubItemDiscardAction.js
+@@ -1,5 +1,5 @@
+ import libCom from '../../../Common/Library/CommonLibrary';
+-import { resetSubItemsEdtTable } from '../ServiceItemDetailsPageOnReturning';
++import { resetItemsEdtTable, resetSubItemsEdtTable } from '../ServiceItemDetailsPageOnReturning';
+ 
+ export default function SubItemDiscardAction(context) {
+     const pageProxy = context.currentPage.context.clientAPI;
+@@ -14,13 +14,12 @@ export default function SubItemDiscardAction(context) {
+                 },
+             }).then(() => {
+                 if (libCom.getPageName(pageProxy) === 'ServiceOrderDetailsPage') {
+-                    const sectionedTable = pageProxy.getControls()[0];
+-                    const edtSection = sectionedTable.getSection('ServiceItemsTableSection');
+-                    edtSection.redraw(true);
++                    resetItemsEdtTable(pageProxy);
++                } else if (libCom.getPageName(pageProxy) === 'ServiceItemsTableViewPage') {
++                    pageProxy.redraw();
+                 } else {
+                     resetSubItemsEdtTable(pageProxy);
+                 }
+-                pageProxy.redraw();
+             });
+         }
+         return Promise.resolve();
+diff --git a/src/metadata/definitions/Rules/ServiceQuotations/CreateUpdate/ServiceQuotationUpdateLinks.js b/src/metadata/definitions/Rules/ServiceQuotations/CreateUpdate/ServiceQuotationUpdateLinks.js
+index 7d5d1f77ca..75ba4b24db 100644
+--- a/src/metadata/definitions/Rules/ServiceQuotations/CreateUpdate/ServiceQuotationUpdateLinks.js
++++ b/src/metadata/definitions/Rules/ServiceQuotations/CreateUpdate/ServiceQuotationUpdateLinks.js
+@@ -5,14 +5,18 @@ export default function ServiceQuotationUpdateLinks(context) {
+     const priority = S4ServiceQuotationControlsLibrary.getPriority(context);
+     let { update } = ServiceQuotationCategoryLinks(context);
+ 
+-    return [
+-        {
+-            'Property': 'Priority_Nav',
+-            'Target': {
+-                'EntitySet': 'ServicePriorities',
+-                'ReadLink': `ServicePriorities('${priority}')`,
++    if (priority) {
++        return [
++            {
++                'Property': 'Priority_Nav',
++                'Target': {
++                    'EntitySet': 'ServicePriorities',
++                    'ReadLink': `ServicePriorities('${priority}')`,
++                },
+             },
+-        },
+-        ...update,
+-    ];
++            ...update,
++        ];
++    }
++
++    return update;
+ }
+diff --git a/src/metadata/definitions/Rules/TimeSheets/TimeSheetUpdateCrewAfterDiscard.js b/src/metadata/definitions/Rules/TimeSheets/TimeSheetUpdateCrewAfterDiscard.js
+index ec499720f7..c476f995c3 100644
+--- a/src/metadata/definitions/Rules/TimeSheets/TimeSheetUpdateCrewAfterDiscard.js
++++ b/src/metadata/definitions/Rules/TimeSheets/TimeSheetUpdateCrewAfterDiscard.js
+@@ -19,7 +19,7 @@ export default function TimeSheetUpdateCrewAfterDiscard(context) {
+             let existingDuration = result.getItem(0).CatsHours;
+             let originalDuration = libTimesheet.getActualHours(context, libCom.getStateVariable(context, 'CrewTimeEntryOriginal'));
+ 
+-            context.getClientData().TotalCatsHours = existingDuration - originalDuration;
++            context.getClientData().TotalCatsHours = existingDuration - parseFloat(originalDuration).toFixed(2);
+             //update the corresponding CrewListItem
+             return context.executeAction('/SAPAssetManager/Actions/Crew/CrewListItemEmployeeUpdate.action').then(() => {
+                 return deleteEntityOnSuccess(context);
+diff --git a/src/metadata/definitions/Rules/TimelineControl/ProgressTrackerGuidedWorkFlowInitialSteps.js b/src/metadata/definitions/Rules/TimelineControl/ProgressTrackerGuidedWorkFlowInitialSteps.js
+index ff39427bcb..839b67d11f 100644
+--- a/src/metadata/definitions/Rules/TimelineControl/ProgressTrackerGuidedWorkFlowInitialSteps.js
++++ b/src/metadata/definitions/Rules/TimelineControl/ProgressTrackerGuidedWorkFlowInitialSteps.js
+@@ -71,7 +71,7 @@ async function mapStatusHistoriesToStepSequences(context, mobileStatusObject, fl
+         const service = '/SAPAssetManager/Services/AssetManager.service';
+         // Read PMMobileStatusHistories excluding history record for current mobile status as we only need previous ones
+         const statusHistories = await context.read(service, `${mobileStatusObject['@odata.readLink']}/PMMobileStatusHistory_Nav`,
+-            ['MobileStatus'], `$filter=MobileStatus ne '${mobileStatusObject.MobileStatus}'`).then(histories => Array.from(histories).map(history => history.MobileStatus));
++            ['MobileStatus'], '').then(histories => Array.from(histories).map(history => history.MobileStatus));
+     
+         if (statusHistories?.length > 0) {
+             const uniqueStepNames = await getUniqueFlowStepsForHistories(context, service, flowId, statusHistories);
+@@ -95,8 +95,8 @@ function getUniqueFlowStepsForHistories(context, service, flowId, statusHistorie
+             const RECEIVED = libCommon.getAppParam(context, 'MOBILESTATUS', context.getGlobalDefinition('/SAPAssetManager/Globals/MobileStatus/ParameterNames/ReceivedParameterName.global').getValue());
+             const steps = [];
+             for (let statusSeq of guidedFlowStatusSeqs) {
+-                // Only add steps whose FromStatus and ToStatus are included in history statuses 
+-                // or which have FromStatus 'RECEIVED', because there isn't a history record for 'RECEIVED'
++                // Only add steps whose FromStatus and ToStatus are included in the history statuses, 
++                // or whose FromStatus is 'RECEIVED', because there is no history record for 'RECEIVED'.
+                 if (statusHistories.includes(statusSeq.FromStatus) || statusSeq.FromStatus === RECEIVED) {
+                     steps.push(statusSeq.Step);
+                 }
+diff --git a/src/metadata/definitions/Rules/UserAuthorizations/Attachments/EnableAttachmentCreate.js b/src/metadata/definitions/Rules/UserAuthorizations/Attachments/EnableAttachmentCreate.js
+index e1989b4c54..16ad02d84d 100644
+--- a/src/metadata/definitions/Rules/UserAuthorizations/Attachments/EnableAttachmentCreate.js
++++ b/src/metadata/definitions/Rules/UserAuthorizations/Attachments/EnableAttachmentCreate.js
+@@ -8,7 +8,7 @@ import libPersona from '../../Persona/PersonaLibrary';
+ import DocumentsIsVisible from '../../Documents/DocumentsIsVisible';
+ import EnableWorkOrderEdit from '../WorkOrders/EnableWorkOrderEdit';
+ 
+-export default function EnableAttachmentCreate(context) {
++export default async function EnableAttachmentCreate(context) {
+     if (libPersona.isWCMOperator(context) || !DocumentsIsVisible(context) || libPersona.isInventoryClerk(context)) {
+         return false;
+     }
+@@ -21,7 +21,7 @@ export default function EnableAttachmentCreate(context) {
+         case DocLib.ParentObjectType.WorkOrder:
+         case DocLib.ParentObjectType.Operation:
+         case DocLib.ParentObjectType.SubOperation:
+-            return EnableWorkOrderEdit(context);              
++            return await EnableWorkOrderEdit(context);              
+         case DocLib.ParentObjectType.Notification:
+             return libCom.getAppParam(context, 'USER_AUTHORIZATIONS', 'Enable.NO.Edit') === 'Y';         
+         default: 
+diff --git a/src/metadata/definitions/Rules/UserPreferences/IsAutoSyncFeatureEnabled.js b/src/metadata/definitions/Rules/UserPreferences/IsAutoSyncFeatureEnabled.js
+deleted file mode 100644
+index e037caf2a7..0000000000
+--- a/src/metadata/definitions/Rules/UserPreferences/IsAutoSyncFeatureEnabled.js
++++ /dev/null
+@@ -1,8 +0,0 @@
+-import UserFeaturesLibrary from '../UserFeatures/UserFeaturesLibrary';
+-/**
+-* Describe this function...
+-* @param {IClientAPI} clientAPI
+-*/
+-export default function IsAutoSyncFeatureEnabled(clientAPI) {
+-    return UserFeaturesLibrary.isFeatureEnabled(clientAPI, clientAPI.getGlobalDefinition('/SAPAssetManager/Globals/Features/AutoSync.global').getValue());
+-}
+diff --git a/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverride.js b/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverride.js
+deleted file mode 100644
+index 7aababaf68..0000000000
+--- a/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverride.js
++++ /dev/null
+@@ -1,10 +0,0 @@
+-import CommonLibrary from '../Common/Library/CommonLibrary';
+-/**
+-* Describe this function...
+-* @param {IContext} context
+-*/
+-export default function IsSyncProfileOverride(context) {
+-    const syncConfig = context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/SyncConfig.global').getValue();
+-    const syncProfileOverride = context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/SyncProfileOverride.global').getValue();     
+-    return CommonLibrary.getAppParam(context, syncConfig, syncProfileOverride) === 'Y' ? true : false;
+-}
+diff --git a/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverrideAndAutoSyncEnabled.js b/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverrideAndAutoSyncEnabled.js
+deleted file mode 100644
+index 7a3a53d46e..0000000000
+--- a/src/metadata/definitions/Rules/UserPreferences/IsSyncProfileOverrideAndAutoSyncEnabled.js
++++ /dev/null
+@@ -1,9 +0,0 @@
+-import IsSyncProfileOverride from './IsSyncProfileOverride';
+-import IsAutoSyncFeatureEnabled from './IsAutoSyncFeatureEnabled';
+-/**
+-* Enable only when the SyncProfileOverride is true and the AutoSync feature is enabled.
+-* @param {IContext} context
+-*/
+-export default function IsSyncProfileOverrideAndAutoSyncEnabled(context) {
+-    return IsSyncProfileOverride(context) && IsAutoSyncFeatureEnabled(context);
+-}
+diff --git a/src/metadata/definitions/Rules/UserPreferences/IsUploadOnlyPersonalized.js b/src/metadata/definitions/Rules/UserPreferences/IsUploadOnlyPersonalized.js
+index ee4c3fbddf..c2dde05c9b 100644
+--- a/src/metadata/definitions/Rules/UserPreferences/IsUploadOnlyPersonalized.js
++++ b/src/metadata/definitions/Rules/UserPreferences/IsUploadOnlyPersonalized.js
+@@ -1,16 +1,5 @@
+-import PersonalizationPreferences from './PersonalizationPreferences';
+-import CommonLibrary from '../Common/Library/CommonLibrary';
+-import IsSyncProfileOverride from './IsSyncProfileOverride';
+ 
+-export default function IsUploadOnlyPersonalized(context) {
+-    if (IsSyncProfileOverride(context)) {
+-        const syncConfig = context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/SyncConfig.global').getValue();
+-        const defaultSyncProfile = context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/DefaultSyncProfile.global').getValue();
+-        const uploadOnly = context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/UploadOnly.global').getValue(); 
+-        const uploadOnlyPersonalizedValue = PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/UploadOnly.global').getValue(), 'not_defined');
+-        //get the default value from the from app parameters if the user has not personalized the value
+-        return uploadOnlyPersonalizedValue === 'not_defined' ?
+-            CommonLibrary.getAppParam(context, syncConfig, defaultSyncProfile) === uploadOnly : uploadOnlyPersonalizedValue;
+-    }
++
++export default function IsUploadOnlyPersonalized() {
+     return false;
+ }
+diff --git a/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncInitialValue.js b/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncInitialValue.js
+deleted file mode 100644
+index 96179e43ed..0000000000
+--- a/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncInitialValue.js
++++ /dev/null
+@@ -1,31 +0,0 @@
+-import PersonalizationPreferences from './PersonalizationPreferences';
+-import IsUploadOnlyPersonalized from './IsUploadOnlyPersonalized';
+-import CommonLibrary from '../Common/Library/CommonLibrary';
+-
+-export default function PersonalizedSyncInitialValue(context) {
+-    const controlName = context.getName();
+-    const autoSyncGlobalValue = context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSync.global').getValue();
+-    const periodicValue = CommonLibrary.getAppParam(context, autoSyncGlobalValue, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncPeriodic.global').getValue());
+-    switch (controlName) {
+-        case 'ManualUploadSwitch':
+-            return IsUploadOnlyPersonalized(context);
+-        case 'AutoSyncPeriodicControl':
+-            return PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncPeriodic.global').getValue(), 'not_defined') === 'not_defined' ? 
+-            (Number(periodicValue) > 0 ? Number(periodicValue) /60 : 0) : 
+-            PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncPeriodic.global').getValue(), 0);
+-        case 'AutoSyncStatusSwitch':
+-            return PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnStatusChange.global').getValue(), 'not_defined') === 'not_defined' ? 
+-            (CommonLibrary.getAppParam(context, autoSyncGlobalValue, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncResume.global').getValue()) === 'Y' ? true : false) : 
+-            PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnStatusChange.global').getValue());
+-        case 'AutoSyncAppLaunchSwitch':
+-            return PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncResume.global').getValue(), 'not_defined') === 'not_defined' ? 
+-            (CommonLibrary.getAppParam(context, autoSyncGlobalValue, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnStatusChange.global').getValue()) === 'Y' ? true : false) : 
+-            PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncResume.global').getValue());
+-        case 'AutoSyncOfflineOnlineSwitch':
+-            return PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnConnectionChange.global').getValue(), 'not_defined') === 'not_defined' ? 
+-            (CommonLibrary.getAppParam(context, autoSyncGlobalValue, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnConnectionChange.global').getValue()) === 'Y' ? true : false) :  
+-            PersonalizationPreferences.getDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnConnectionChange.global').getValue());
+-        default:
+-            return false;
+-    }
+-}
+diff --git a/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js b/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js
+deleted file mode 100644
+index fcf96f5877..0000000000
+--- a/src/metadata/definitions/Rules/UserPreferences/PersonalizedSyncSettingsVisible.js
++++ /dev/null
+@@ -1,18 +0,0 @@
+-import libPersona from '../Persona/PersonaLibrary';
+-
+-export default function PersonalizedSyncSettingsVisible(context) {
+-    const settingName = context.getName();
+-
+-    switch (settingName) {
+-        case 'AutoSyncPeriodicControl':
+-            return true;
+-        case 'AutoSyncStatusSwitch':
+-        case 'AutoSyncAppLaunchSwitch':
+-        case 'AutoSyncOfflineOnlineSwitch':
+-            return !(libPersona.isWCMOperator(context) ||
+-            libPersona.isInventoryClerk(context) ||
+-            libPersona.isExtendedWarehouseClerk(context) ||
+-            libPersona.isEnableFieldLogisticsOperator(context)
+-        );
+-    }
+-}
+diff --git a/src/metadata/definitions/Rules/UserPreferences/UserPreferencesUpdate.js b/src/metadata/definitions/Rules/UserPreferences/UserPreferencesUpdate.js
+index 1f1f4d0947..9bbd13acd3 100644
+--- a/src/metadata/definitions/Rules/UserPreferences/UserPreferencesUpdate.js
++++ b/src/metadata/definitions/Rules/UserPreferences/UserPreferencesUpdate.js
+@@ -4,16 +4,13 @@ import LoadPersonaOverview from '../Persona/LoadPersonaOverview';
+ import PersonaLibrary from '../Persona/PersonaLibrary';
+ import PersonalizationPreferences from './PersonalizationPreferences';
+ import isWindows from './../Common/IsWindows';
+-import AutoSyncLibrary from '../ApplicationEvents/AutoSync/AutoSyncLibrary';
+-import IsSyncProfileOverride from './IsSyncProfileOverride';
+-import IsAutoSyncFeatureEnabled from './IsAutoSyncFeatureEnabled';
+ 
+ export default async function UserPreferencesUpdate(context) {
+     try {
+         let resultPromise = context.executeAction('/SAPAssetManager/Actions/Page/CancelPage.action');  // close the modal with cancel to clear all pending actions
+         if (context.getControls() && context.getControls().length > 0) {
+             const fcContainer = context.getControls()[0];
+-            const [layout, reading, checklists, filters, aiSwitch, serviceItems, ManualUpload, AutoSyncPeriod, AutoSyncStatus, AutoSyncAppLaunch, AutoSyncOfflineOnline] = ['LayoutSeg', 'ReadingsScreenSeg', 'CheckListScreenSeg', 'FilterSwitch', 'AISwitch', 'ServiceItemsViewSeg', 'ManualUploadSwitch', 'AutoSyncPeriodicControl', 'AutoSyncStatusSwitch', 'AutoSyncAppLaunchSwitch', 'AutoSyncOfflineOnlineSwitch'].map(controlName => fcContainer.getControl(controlName));
++            const [layout, reading, checklists, filters, aiSwitch, serviceItems] = ['LayoutSeg', 'ReadingsScreenSeg', 'CheckListScreenSeg', 'FilterSwitch', 'AISwitch', 'ServiceItemsViewSeg'].map(controlName => fcContainer.getControl(controlName));
+             if (reading) {
+                 await PersonalizationPreferences.setMeasuringPointView(context, CommonLibrary.getListPickerValue(reading.getValue()));
+             }
+@@ -30,33 +27,6 @@ export default async function UserPreferencesUpdate(context) {
+                 await PersonalizationPreferences.setServiceItemsView(context, CommonLibrary.getListPickerValue(serviceItems.getValue()));
+             }
+ 
+-            if (IsSyncProfileOverride(context)) {
+-                if (ManualUpload) {
+-                    await PersonalizationPreferences.setDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/Personalization/SyncConfiguration/UploadOnly.global').getValue(), ManualUpload.getValue());
+-                }
+-                
+-                if (IsAutoSyncFeatureEnabled(context)) {
+-                    if (AutoSyncPeriod) {
+-                        const perodicValue = AutoSyncPeriod.getValue();
+-                        if (perodicValue === 0) {
+-                            AutoSyncLibrary.clearPeriodicInterval(context); //clear the previous periodic interval
+-                        }
+-                        await PersonalizationPreferences.setDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncPeriodic.global').getValue(), AutoSyncPeriod.getValue());
+-                        if (perodicValue > 0) {
+-                            AutoSyncLibrary.autoSyncPeriodically(context);
+-                        }
+-                    } 
+-                    if (AutoSyncStatus) {
+-                        await PersonalizationPreferences.setDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnStatusChange.global').getValue(), AutoSyncStatus.getValue());
+-                    } 
+-                    if (AutoSyncAppLaunch) {
+-                        await PersonalizationPreferences.setDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncResume.global').getValue(), AutoSyncAppLaunch.getValue());
+-                    } 
+-                    if (AutoSyncOfflineOnline) {
+-                        await PersonalizationPreferences.setDeltaSyncPreference(context, context.getGlobalDefinition('/SAPAssetManager/Globals/AutoSync/AutoSyncOnConnectionChange.global').getValue(), AutoSyncOfflineOnline.getValue());
+-                    } 
+-                }
+-            }
+             if (!isWindows(context)) {
+                 if (layout) {
+                     const oldValue = await PersonalizationPreferences.getLayoutStylePreference(context);
+diff --git a/src/metadata/definitions/Rules/WorkOrders/Complete/FinalizeCompletePage.js b/src/metadata/definitions/Rules/WorkOrders/Complete/FinalizeCompletePage.js
+index c0daf3a89e..34725c875d 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/Complete/FinalizeCompletePage.js
++++ b/src/metadata/definitions/Rules/WorkOrders/Complete/FinalizeCompletePage.js
+@@ -322,6 +322,8 @@ async function beforeOperationComplete(context, isReviewRequired) {
+         }
+     }
+ 
++    libCom.removeStateVariable(context, 'OperationFinalConfirmation');
++
+     if (libMobile.isOperationStatusChangeable(context)) { //Handle clock out create for operation
+         const odataDate = new ODataDate();
+         actions.push(context.executeAction({
+diff --git a/src/metadata/definitions/Rules/WorkOrders/Details/WorkOrderDetailsOnPageReturning.js b/src/metadata/definitions/Rules/WorkOrders/Details/WorkOrderDetailsOnPageReturning.js
+index a381744772..46d9dc4abe 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/Details/WorkOrderDetailsOnPageReturning.js
++++ b/src/metadata/definitions/Rules/WorkOrders/Details/WorkOrderDetailsOnPageReturning.js
+@@ -4,11 +4,15 @@ import QABRedrawExtension from '../../QAB/QABRedrawExtension';
+ import libCom from '../../Common/Library/CommonLibrary';
+ 
+ export default function WorkOrderDetailsOnPageReturning(context) {
++    const fromPartIssueNav = context.getPageProxy().getClientData().PartIssueNav;
+ 
+     //No need to refresh screen if user was closing defense flight leg read only screen
+     if (libCom.getStateVariable(context, 'ReturningFromFlightData')) {
+         libCom.removeStateVariable(context, 'ReturningFromFlightData');
+         return Promise.resolve();
++    } else if (fromPartIssueNav) {
++        delete context.getPageProxy().getClientData().PartIssueNav;
++        return Promise.resolve();
+     }
+ 
+     QABRedrawExtension(context);
+diff --git a/src/metadata/definitions/Rules/WorkOrders/ListView/WorkOrderListViewIconImages.js b/src/metadata/definitions/Rules/WorkOrders/ListView/WorkOrderListViewIconImages.js
+index 861ce56f97..1d85d33c4a 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/ListView/WorkOrderListViewIconImages.js
++++ b/src/metadata/definitions/Rules/WorkOrders/ListView/WorkOrderListViewIconImages.js
+@@ -18,8 +18,9 @@ export default function WorkOrderListViewIconImages(context) {
+     }
+ 
+     let hasLocalOperation = binding.Operations ? binding.Operations.find(operation => ODataLibrary.hasAnyPendingChanges(operation)) : false;
++    let hasLocalNote = binding?.HeaderLongText ? binding.HeaderLongText.find(note => ODataLibrary.hasAnyPendingChanges(note)) : false;
+     // check if this order requires sync
+-    if (ODataLibrary.hasAnyPendingChanges(binding) || hasLocalOperation || ODataLibrary.hasAnyPendingChanges(context, binding.OrderMobileStatus_Nav) || ODataLibrary.hasAnyPendingChanges(context, binding.HeaderLongText[0])) {
++    if (ODataLibrary.hasAnyPendingChanges(binding) || hasLocalOperation || ODataLibrary.hasAnyPendingChanges(binding.OrderMobileStatus_Nav) || hasLocalNote) {
+         iconImage.push(isAndroid(context) ? '/SAPAssetManager/Images/syncOnListIcon.android.png' : '/SAPAssetManager/Images/syncOnListIcon.png');
+     }
+ 
+diff --git a/src/metadata/definitions/Rules/WorkOrders/Meter/Activity/CreateUpdate/ActivityUpdateCommit.js b/src/metadata/definitions/Rules/WorkOrders/Meter/Activity/CreateUpdate/ActivityUpdateCommit.js
+index 2d3620fd10..a179d2e167 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/Meter/Activity/CreateUpdate/ActivityUpdateCommit.js
++++ b/src/metadata/definitions/Rules/WorkOrders/Meter/Activity/CreateUpdate/ActivityUpdateCommit.js
+@@ -5,6 +5,7 @@ import { WorkOrderDetailsPageName } from '../../../Details/WorkOrderDetailsPageT
+ import { SubOperationDetailsPageName } from '../../../../SubOperations/SubOperationDetailsPageToOpen';
+ import { WorkOrderOperationDetailsPageNameToOpen } from '../../../Operations/Details/WorkOrderOperationDetailsPageToOpen';
+ import ODataDate from '../../../../Common/Date/ODataDate';
++import personaLibrary from '../../../../Persona/PersonaLibrary';
+ 
+ export default function ActivityUpdateCommit(context) {
+     let binding = context.binding;
+@@ -102,6 +103,9 @@ export default function ActivityUpdateCommit(context) {
+                         let workorderDetailsContext = context.evaluateTargetPathForAPI(`#Page:${WorkOrderDetailsPageName(context)}`);
+                         libMobile.setStartStatus(workorderDetailsContext);
+                         libCommon.SetBindingObject(workorderDetailsContext);
++                         if (personaLibrary.isFieldServiceTechnicianPro(context)) {
++                            libCommon.setStateVariable(context, 'FSTProMeterReconnection', true);
++                        }
+                         return context.executeAction('/SAPAssetManager/Actions/WorkOrders/Meter/Activity/CreateUpdate/ActivityUpdate.action').then(() => {
+                             return context.executeAction('/SAPAssetManager/Actions/WorkOrders/Meter/Activity/CreateUpdate/ActivityStatusUpdate.action');
+                         });
+diff --git a/src/metadata/definitions/Rules/WorkOrders/MobileStatus/WorkOrderMobileStatusLibrary.js b/src/metadata/definitions/Rules/WorkOrders/MobileStatus/WorkOrderMobileStatusLibrary.js
+index 96a04e54f1..ed938a2e8d 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/MobileStatus/WorkOrderMobileStatusLibrary.js
++++ b/src/metadata/definitions/Rules/WorkOrders/MobileStatus/WorkOrderMobileStatusLibrary.js
+@@ -389,8 +389,8 @@ export default class {
+                 context.executeAction('/SAPAssetManager/Actions/WorkOrders/MarkedJobDelete.action');
+             }
+ 
+-            if (context.getControl('SectionedTable')) {
+-                context.getControl('SectionedTable').redraw();
++            if (context.getPageProxy().getControl?.('SectionedTable')) {
++                context.getPageProxy().getControl('SectionedTable').redraw();
+             }
+ 
+             let reviewStatus = libCommon.getAppParam(context, 'MOBILESTATUS', context.getGlobalDefinition('/SAPAssetManager/Globals/MobileStatus/ParameterNames/ReviewParameterName.global').getValue());
+diff --git a/src/metadata/definitions/Rules/WorkOrders/Operations/SelectAllOperations.js b/src/metadata/definitions/Rules/WorkOrders/Operations/SelectAllOperations.js
+index dc1434a632..88426a5f6c 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/Operations/SelectAllOperations.js
++++ b/src/metadata/definitions/Rules/WorkOrders/Operations/SelectAllOperations.js
+@@ -17,7 +17,7 @@ export default async function SelectAllOperations(context) {
+     CommonLibrary.setStateVariable(context, 'selectedOperations', selectedOperations);
+     pageProxy.dismissActivityIndicator();
+ 
+-    redrawToolbar(context);
++    redrawToolbar(pageProxy);
+ 
+     pageProxy.setActionBarItemVisible('SelectAll', false);
+     pageProxy.setActionBarItemVisible('DeselectAll', true);
+diff --git a/src/metadata/definitions/Rules/WorkOrders/Operations/WorkOrderOperationsConfirmation.js b/src/metadata/definitions/Rules/WorkOrders/Operations/WorkOrderOperationsConfirmation.js
+index ffc8875065..28a90e575f 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/Operations/WorkOrderOperationsConfirmation.js
++++ b/src/metadata/definitions/Rules/WorkOrders/Operations/WorkOrderOperationsConfirmation.js
+@@ -4,7 +4,6 @@ import OperationMobileStatusLibrary from '../../Operations/MobileStatus/Operatio
+ import libMobile from '../../MobileStatus/MobileStatusLibrary';
+ import CompleteOperationMobileStatusAction from '../../Operations/MobileStatus/CompleteOperationMobileStatusAction';
+ import libAutoSync from '../../ApplicationEvents/AutoSync/AutoSyncLibrary';
+-import PDFGenerateDuringCompletion from '../../PDF/PDFGenerateDuringCompletion';
+ import libClock from '../../ClockInClockOut/ClockInClockOutLibrary';
+ import generateGUID from '../../Common/guid';
+ import ODataDate from '../../Common/Date/ODataDate';
+@@ -256,9 +255,6 @@ function completeOperation(context, item, failedOperations) {
+             return createUserTimeEntries(context, item).then(() => {
+                 return completeAction.setMobileStatusComplete(pageContext, completeAction, item).then(() => {
+                     return OperationMobileStatusLibrary.isAnyOperationStarted(context).then(() => {
+-                        if (!item.isReviewRequired) {
+-                            AddBulkConfirmationAction(context, PDFGenerateDuringCompletion.bind(this, context, item));
+-                        }
+                         AddBulkConfirmationAction(context, completeAction.executeCheckWorkOrderCompleted.bind(this, pageContext, completeAction));
+                         return Promise.resolve();
+                     });
+diff --git a/src/metadata/definitions/Rules/WorkOrders/WorkOrderLibrary.js b/src/metadata/definitions/Rules/WorkOrders/WorkOrderLibrary.js
+index 7fb366e606..cb7e2d5a3b 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/WorkOrderLibrary.js
++++ b/src/metadata/definitions/Rules/WorkOrders/WorkOrderLibrary.js
+@@ -276,7 +276,7 @@ export class WorkOrderLibrary {
+                 }
+             }
+ 
+-            return todayOperations.length > 0 ? `(${todayOperations.join(' or ')})` : '';
++            return todayOperations.length > 0 ? `(${todayOperations.join(' or ')})` : "(OrderId eq '')";
+         });
+     }
+ 
+@@ -305,7 +305,7 @@ export class WorkOrderLibrary {
+                 }
+             }
+ 
+-            return todayOrders.length > 0 ? `(${todayOrders.join(' or ')})` : '';
++            return todayOrders.length > 0 ? `(${todayOrders.join(' or ')})` : "(OrderId eq '')";
+         });
+     }
+ 
+diff --git a/src/metadata/definitions/Rules/WorkOrders/WorkOrderListViewSetCaption.js b/src/metadata/definitions/Rules/WorkOrders/WorkOrderListViewSetCaption.js
+index 3f24878217..64631c1ebc 100644
+--- a/src/metadata/definitions/Rules/WorkOrders/WorkOrderListViewSetCaption.js
++++ b/src/metadata/definitions/Rules/WorkOrders/WorkOrderListViewSetCaption.js
+@@ -15,7 +15,9 @@ export default function WorkOrderListViewSetCaption(context) {
+     let filterText = libCommon.getStateVariable(context, 'WORKORDER_FILTER');
+     if (quickFilters) {
+         filterText = quickFilters;
+-        libCommon.removeStateVariable(context, 'WORKORDER_FILTER');
++        if (!isFST) { //Remove if not field service technician
++            libCommon.removeStateVariable(context, 'WORKORDER_FILTER');
++        }
+     }
+ 
+     if (isFST) {

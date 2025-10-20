@@ -1,0 +1,7 @@
+{
+    "Message": "/SAPAssetManager/Rules/Inventory/SerialNumbers/SerialNumberQuantityError.js",
+    "Duration": 3,
+    "DismissBannerOnAction": true,
+    "Semantic": "Negative",
+    "_Type": "Action.Type.BannerMessage"
+}
